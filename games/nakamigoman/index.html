@@ -306,6 +306,7 @@
 
   </div>
 
+  <script src="/games/arcade-config.js"></script>
   <script>
   (function() {
 
@@ -1415,7 +1416,8 @@
     var leaderboardContent = document.getElementById('leaderboardContent');
 
     // --- Backend API config (set your endpoint here) ---
-    var LEADERBOARD_API = ''; // e.g. 'https://your-api.com/api/leaderboard'
+    // Shared arcade leaderboard (Google Apps Script). Set the URL in /games/arcade-config.js.
+    var LEADERBOARD_API = window.NAKA_LEADERBOARD_URL || '';
 
     function getLocalLeaderboard() {
       try { return JSON.parse(localStorage.getItem(LEADERBOARD_KEY) || '[]'); }
@@ -1446,10 +1448,15 @@
 
       // Submit to external API if configured
       if (LEADERBOARD_API) {
+        // text/plain avoids a CORS preflight, which Apps Script can't answer.
         fetch(LEADERBOARD_API, {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(entry)
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'addScore', game: 'nakamigoman',
+            name: entry.name, score: entry.score, level: entry.level,
+            character: entry.character, email: entry.email, wallet: entry.wallet
+          })
         }).catch(function() {});
       }
     }
@@ -1466,9 +1473,12 @@
 
       if (LEADERBOARD_API) {
         leaderboardContent.innerHTML = '<div class="lb-loading">Loading scores...</div>';
-        fetch(LEADERBOARD_API + '?period=' + period)
+        fetch(LEADERBOARD_API + '?action=getScores&game=nakamigoman&limit=25&period=' + encodeURIComponent(period))
           .then(function(r) { return r.json(); })
-          .then(function(data) { displayEntries(data.entries || data, period); })
+          .then(function(data) {
+            if (!data || !data.success) throw new Error('leaderboard error');
+            displayEntries(data.scores || [], period);
+          })
           .catch(function() {
             // Fallback to local
             displayEntries(filterByPeriod(getLocalLeaderboard(), period), period);

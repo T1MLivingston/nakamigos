@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#05032e">
+<title>Cloak Hunt | Nakamigos</title>
+<meta name="description" content="Cloak Hunt: blast the Cloaks out of the Nakamigo City sky with beans. Spare the Migos, grab the Bitcoin, and watch out for the Chaos Agent.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Inter:wght@400;600;700&family=VT323&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%; height: 100%; overflow: hidden;
+    background: #05032e; color: #e6e8ff;
+    font-family: 'Inter', system-ui, sans-serif;
+    -webkit-user-select: none; user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior: none;
+  }
+  #game { position: fixed; inset: 0; display: block; touch-action: none; }
+  body.playing.fine-pointer #game { cursor: none; }
+  [hidden] { display: none !important; }
+
+  /* ---------- HUD ---------- */
+  #hud {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 5;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: calc(10px + env(safe-area-inset-top)) 16px 10px;
+    background: linear-gradient(rgba(3, 2, 30, 0.85), rgba(3, 2, 30, 0));
+    pointer-events: none;
+  }
+  .hud-group { display: flex; align-items: center; gap: 18px; }
+  .hud-stat { display: flex; flex-direction: column; line-height: 1.05; }
+  .hud-label { font-family: 'VT323', monospace; font-size: 15px; color: #7f86c8; letter-spacing: 1px; text-transform: uppercase; }
+  .hud-value { font-family: 'Silkscreen', cursive; font-size: 20px; color: #FFD700; text-shadow: 0 0 12px rgba(255, 215, 0, 0.45); }
+  .hud-value.blue { color: #33c3ff; text-shadow: 0 0 12px rgba(51, 195, 255, 0.45); }
+  #hud-combo { font-family: 'Silkscreen', cursive; font-size: 16px; color: #ff8a00; text-shadow: 0 0 12px rgba(255, 138, 0, 0.6); min-width: 90px; text-align: center; }
+  #hud-hearts { font-size: 20px; letter-spacing: 2px; color: #ff3b5c; text-shadow: 0 0 10px rgba(255, 59, 92, 0.5); }
+  #hud-hearts .empty { color: rgba(255, 255, 255, 0.15); text-shadow: none; }
+  .hud-btn {
+    pointer-events: auto; cursor: pointer;
+    width: 38px; height: 38px; border-radius: 10px;
+    border: 1px solid rgba(0, 163, 255, 0.35); background: rgba(10, 8, 60, 0.7);
+    color: #cfd4ff; font-size: 16px; display: flex; align-items: center; justify-content: center;
+  }
+  .hud-btn:hover { border-color: #00A3FF; color: #fff; }
+
+  #ammo {
+    position: fixed; left: 50%; bottom: calc(16px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 5;
+    display: flex; align-items: center; gap: 10px;
+    padding: 8px 16px; border-radius: 999px;
+    background: rgba(3, 2, 30, 0.72); border: 1px solid rgba(255, 215, 0, 0.2);
+    pointer-events: none;
+  }
+  #ammo .label { font-family: 'VT323', monospace; font-size: 17px; color: #c4a84d; letter-spacing: 1px; }
+  #ammo-beans { display: flex; gap: 6px; }
+  .bean {
+    width: 14px; height: 20px; border-radius: 50% / 45%;
+    background: radial-gradient(circle at 35% 30%, #d58a4a, #7a3f17 70%);
+    box-shadow: 0 0 6px rgba(213, 138, 74, 0.6);
+    transform: rotate(18deg);
+  }
+  .bean.spent { background: rgba(255, 255, 255, 0.1); box-shadow: none; }
+
+  #banner {
+    position: fixed; left: 50%; top: 38%; transform: translate(-50%, -50%); z-index: 6;
+    text-align: center; pointer-events: none;
+  }
+  #banner .big {
+    font-family: 'Silkscreen', cursive; font-size: clamp(34px, 7vw, 72px); line-height: 1;
+    background: linear-gradient(135deg, #FFD700, #ff8a00 50%, #EB00FF);
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 18px rgba(255, 138, 0, 0.45));
+  }
+  #banner .small { margin-top: 10px; font-family: 'VT323', monospace; font-size: clamp(20px, 3vw, 28px); color: #cfd4ff; }
+  #banner.chaos .big { background: linear-gradient(135deg, #ff3b5c, #EB00FF); -webkit-background-clip: text; background-clip: text; }
+
+  /* ---------- SCREENS ---------- */
+  .screen {
+    position: fixed; inset: 0; z-index: 10;
+    display: flex; align-items: center; justify-content: center;
+    padding: 20px; overflow-y: auto;
+    background: radial-gradient(ellipse at center, rgba(5, 3, 46, 0.55), rgba(2, 1, 20, 0.9));
+  }
+  .panel {
+    width: min(560px, 100%);
+    padding: 30px 28px 26px; border-radius: 18px;
+    background: linear-gradient(160deg, rgba(14, 10, 72, 0.96), rgba(4, 2, 40, 0.97));
+    border: 1px solid rgba(0, 163, 255, 0.22);
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.6);
+    text-align: center; margin: auto;
+  }
+  .kicker { font-family: 'VT323', monospace; font-size: 18px; color: #7f86c8; letter-spacing: 2px; text-transform: uppercase; }
+  .title {
+    font-family: 'Silkscreen', cursive; font-size: clamp(42px, 9vw, 68px); line-height: 1; margin: 6px 0 10px;
+    background: linear-gradient(135deg, #FFD700, #ff8a00 45%, #EB00FF 80%);
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 22px rgba(235, 0, 255, 0.3));
+  }
+  .sub { color: #a9aee0; font-size: 15px; line-height: 1.55; max-width: 440px; margin: 0 auto 18px; }
+  .legend { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0 0 20px; text-align: left; }
+  .legend div {
+    display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 10px;
+    background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.06);
+    font-size: 13px; color: #cfd4ff;
+  }
+  .legend b { font-weight: 700; color: #fff; }
+  .dot { flex-shrink: 0; width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; }
+  .dot.cloak { border: 3px solid #ff3b5c; box-shadow: 0 0 10px rgba(255, 59, 92, 0.6); }
+  .dot.migo { border: 3px solid #33c3ff; box-shadow: 0 0 10px rgba(51, 195, 255, 0.6); }
+  .dot.btc { background: radial-gradient(circle at 35% 30%, #ffe680, #f7931a 70%); color: #fff; }
+  .dot.chaos { background: radial-gradient(circle at 35% 30%, #ff4b6a, #6b0f8a); color: #fff; }
+  .field { display: flex; flex-direction: column; gap: 4px; text-align: left; margin-bottom: 10px; }
+  .field label { font-family: 'VT323', monospace; font-size: 16px; color: #c4a84d; letter-spacing: 1px; text-transform: uppercase; }
+  .field input {
+    font-family: 'VT323', monospace; font-size: 20px; color: #fff; letter-spacing: 1px;
+    padding: 8px 12px; border-radius: 8px; outline: none;
+    background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 215, 0, 0.2);
+    -webkit-user-select: text; user-select: text;
+  }
+  .field input:focus { border-color: #FFD700; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .hint { font-size: 12px; color: #6d73b0; margin: -2px 0 14px; text-align: left; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    font-family: 'Silkscreen', cursive; font-size: 14px; letter-spacing: 1px;
+    padding: 12px 22px; border-radius: 10px; cursor: pointer; text-decoration: none;
+    border: 1px solid rgba(0, 163, 255, 0.35); background: rgba(0, 163, 255, 0.06); color: #8fd6ff;
+    transition: transform 0.15s, background 0.15s, border-color 0.15s;
+  }
+  .btn:hover { transform: translateY(-1px); border-color: #00A3FF; background: rgba(0, 163, 255, 0.14); }
+  .btn.primary {
+    border: none; color: #fff; font-size: 18px; padding: 14px 30px;
+    background: linear-gradient(135deg, #FF8A00, #AF00DB);
+    box-shadow: 0 6px 24px rgba(255, 138, 0, 0.3);
+  }
+  .btn-row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 12px; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 18px 0; }
+  .stats > div { padding: 12px 6px; border-radius: 10px; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.07); }
+  .stats .v { font-family: 'Silkscreen', cursive; font-size: 18px; color: #FFD700; }
+  .stats .l { font-family: 'VT323', monospace; font-size: 15px; color: #7f86c8; text-transform: uppercase; }
+  .final { font-family: 'Silkscreen', cursive; font-size: clamp(36px, 8vw, 54px); color: #FFD700; text-shadow: 0 0 22px rgba(255, 215, 0, 0.5); }
+  .save-status { font-family: 'VT323', monospace; font-size: 18px; color: #7f86c8; min-height: 22px; }
+  .save-status.ok { color: #00ff88; }
+  .howto-list { list-style: none; text-align: left; display: flex; flex-direction: column; gap: 10px; margin: 16px 0 8px; }
+  .howto-list li { position: relative; padding-left: 20px; color: #c3c7ee; font-size: 14px; line-height: 1.5; }
+  .howto-list li::before { content: '\25B8'; position: absolute; left: 0; color: #00A3FF; }
+  .howto-list b { color: #fff; }
+  .lb-tabs { display: flex; gap: 8px; justify-content: center; margin: 14px 0; }
+  .lb-tab { font-family: 'Silkscreen', cursive; font-size: 11px; padding: 7px 14px; border-radius: 8px; cursor: pointer; border: 1px solid rgba(255, 255, 255, 0.12); background: transparent; color: #7f86c8; }
+  .lb-tab.active { border-color: #FFD700; color: #FFD700; background: rgba(255, 215, 0, 0.08); }
+  .lb-table { width: 100%; border-collapse: collapse; }
+  .lb-table th { font-family: 'VT323', monospace; font-size: 15px; font-weight: 400; color: #6d73b0; text-transform: uppercase; text-align: left; padding: 6px 8px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
+  .lb-table td { font-family: 'VT323', monospace; font-size: 19px; color: #dfe2ff; padding: 7px 8px; border-bottom: 1px solid rgba(255, 255, 255, 0.04); text-align: left; }
+  .lb-table td:last-child, .lb-table th:last-child { text-align: right; }
+  .lb-table td:last-child { font-family: 'Silkscreen', cursive; font-size: 14px; color: #FFD700; }
+  .lb-table tr.me td { background: rgba(255, 215, 0, 0.07); }
+  .lb-wrap { max-height: 46vh; overflow-y: auto; }
+  .lb-note { font-family: 'VT323', monospace; font-size: 16px; color: #6d73b0; margin-top: 10px; }
+  .lb-empty { font-family: 'VT323', monospace; font-size: 20px; color: #6d73b0; padding: 24px 0; }
+  a.hub-link { position: fixed; top: calc(12px + env(safe-area-inset-top)); left: 12px; z-index: 11; font-family: 'Silkscreen', cursive; font-size: 12px; color: #00A3FF; text-decoration: none; padding: 7px 12px; border-radius: 8px; border: 1px solid rgba(0, 163, 255, 0.3); background: rgba(5, 3, 46, 0.8); }
+  @media (max-width: 520px) {
+    .legend { grid-template-columns: 1fr; }
+    .hud-group { gap: 10px; }
+    .hud-value { font-size: 16px; }
+    #hud-combo { display: none; }
+    .panel { padding: 24px 18px 20px; }
+  }
+  .btn:focus-visible, .hud-btn:focus-visible, .lb-tab:focus-visible, input:focus-visible { outline: 2px solid #00A3FF; outline-offset: 2px; }
+</style>
+</head>
+<body>
+<canvas id="game" aria-label="Cloak Hunt play area"></canvas>
+
+<div id="hud" hidden>
+  <div class="hud-group">
+    <div class="hud-stat"><span class="hud-label">Score</span><span class="hud-value" id="hud-score">0</span></div>
+    <div class="hud-stat"><span class="hud-label">Wave</span><span class="hud-value blue" id="hud-wave">1</span></div>
+  </div>
+  <div id="hud-combo"></div>
+  <div class="hud-group">
+    <div id="hud-hearts" aria-label="Lives"></div>
+    <button class="hud-btn" id="btn-mute" type="button" aria-label="Toggle sound">&#128266;</button>
+    <button class="hud-btn" id="btn-pause" type="button" aria-label="Pause">&#10074;&#10074;</button>
+  </div>
+</div>
+
+<div id="ammo" hidden><span class="label">BEANS</span><div id="ammo-beans"></div></div>
+<div id="banner" hidden><div class="big" id="banner-big"></div><div class="small" id="banner-small"></div></div>
+
+<!-- TITLE -->
+<section class="screen" id="screen-title">
+  <a class="hub-link" href="/">&larr; Hub</a>
+  <div class="panel">
+    <div class="kicker">Nakamigos Arcade</div>
+    <h1 class="title">CLOAK HUNT</h1>
+    <p class="sub">The Cloaks have taken to the skies over Nakamigo City. Load your beans, blast them out of the air, and don't hit your fellow Migos.</p>
+    <div class="legend">
+      <div><span class="dot cloak"></span><span><b>Cloak</b>: shoot it. Escapes cost a heart.</span></div>
+      <div><span class="dot migo"></span><span><b>Migo</b>: friendly! Hitting one costs a heart.</span></div>
+      <div><span class="dot btc">&#8383;</span><span><b>Bitcoin</b>: fast bonus target.</span></div>
+      <div><span class="dot chaos">&#9889;</span><span><b>Chaos Agent</b>: big bonus and a heart back.</span></div>
+    </div>
+    <div class="field">
+      <label for="in-name">Your name</label>
+      <input id="in-name" maxlength="20" placeholder="Enter your name..." autocomplete="nickname">
+    </div>
+    <div class="row">
+      <div class="field"><label for="in-email">Email (optional)</label><input id="in-email" type="email" maxlength="100" placeholder="for prizes" autocomplete="email"></div>
+      <div class="field"><label for="in-wallet">Wallet (optional)</label><input id="in-wallet" maxlength="64" placeholder="0x... or .eth" autocomplete="off"></div>
+    </div>
+    <p class="hint">Email and wallet are only used to contact prize winners. They are never shown on the leaderboard.</p>
+    <div class="btn-row">
+      <button class="btn primary" id="btn-play" type="button">PLAY</button>
+    </div>
+    <div class="btn-row">
+      <button class="btn" id="btn-howto" type="button">How to Play</button>
+      <button class="btn" id="btn-lb" type="button">Leaderboard</button>
+    </div>
+  </div>
+</section>
+
+<!-- HOW TO PLAY -->
+<section class="screen" id="screen-howto" hidden>
+  <div class="panel">
+    <div class="kicker">Cloak Hunt</div>
+    <h2 class="title" style="font-size:34px;">HOW TO PLAY</h2>
+    <ul class="howto-list">
+      <li><b>Aim and fire:</b> click (desktop) or tap (phone) on a target. Every shot uses one bean.</li>
+      <li>Each wave gives you a few spare beans. When you run out, every Cloak still flying gets away.</li>
+      <li><b>Red rings are Cloaks.</b> Hit them for points. Each one that escapes costs a heart.</li>
+      <li><b>Blue rings are Migos.</b> Hold your fire! Friendly fire costs a heart.</li>
+      <li>Chain hits for a combo multiplier, and clear every Cloak in a wave for a <b>Perfect</b> bonus.</li>
+      <li>Every 5th wave is a <b>Chaos Wave</b>: the Chaos Agent scrambles the sky and everything flies wild.</li>
+      <li>You have 5 hearts. <b>P</b> or <b>Esc</b> pauses, <b>M</b> mutes.</li>
+    </ul>
+    <div class="btn-row"><button class="btn primary" data-back type="button">GOT IT</button></div>
+  </div>
+</section>
+
+<!-- PAUSE -->
+<section class="screen" id="screen-pause" hidden>
+  <div class="panel">
+    <h2 class="title" style="font-size:40px;">PAUSED</h2>
+    <div class="btn-row">
+      <button class="btn primary" id="btn-resume" type="button">RESUME</button>
+    </div>
+    <div class="btn-row">
+      <button class="btn" id="btn-quit" type="button">Quit to Menu</button>
+    </div>
+  </div>
+</section>
+
+<!-- GAME OVER -->
+<section class="screen" id="screen-over" hidden>
+  <div class="panel">
+    <div class="kicker">The Cloaks got away</div>
+    <h2 class="title" style="font-size:42px;">GAME OVER</h2>
+    <div class="final" id="over-score">0</div>
+    <div class="stats">
+      <div><div class="v" id="over-wave">1</div><div class="l">Wave</div></div>
+      <div><div class="v" id="over-acc">0%</div><div class="l">Accuracy</div></div>
+      <div><div class="v" id="over-best">0</div><div class="l">Your best</div></div>
+    </div>
+    <div class="save-status" id="over-status"></div>
+    <div class="btn-row">
+      <button class="btn primary" id="btn-again" type="button">PLAY AGAIN</button>
+    </div>
+    <div class="btn-row">
+      <button class="btn" id="btn-over-lb" type="button">Leaderboard</button>
+      <button class="btn" id="btn-over-menu" type="button">Menu</button>
+      <a class="btn" href="/">Hub</a>
+    </div>
+  </div>
+</section>
+
+<!-- LEADERBOARD -->
+<section class="screen" id="screen-lb" hidden>
+  <div class="panel">
+    <div class="kicker">Cloak Hunt</div>
+    <h2 class="title" style="font-size:34px;">LEADERBOARD</h2>
+    <div class="lb-tabs">
+      <button class="lb-tab active" data-period="all" type="button">All Time</button>
+      <button class="lb-tab" data-period="week" type="button">This Week</button>
+      <button class="lb-tab" data-period="day" type="button">Today</button>
+    </div>
+    <div class="lb-wrap" id="lb-content"></div>
+    <div class="lb-note" id="lb-note"></div>
+    <div class="btn-row"><button class="btn primary" data-back type="button">BACK</button></div>
+  </div>
+</section>
+
+<script src="/games/arcade-config.js"></script>
+<script>
+(function() {
+  'use strict';
+
+  // =====================================================================
+  // CONFIG
+  // =====================================================================
+  var GAME_ID = 'cloakhunt';
+  var LB_URL = window.NAKA_LEADERBOARD_URL || '';
+  var LOCAL_LB_KEY = 'cloakhunt_scores';
+  var MAX_HEARTS = 5;
+  var CDN = 'https://cdn.prod.website-files.com/64aa957da446d8dc44869f81/';
+  var CLOAK_SRC = ['691be24e3333bf67710ef8d0_c_151.png', '691be24ee1e3bdf8eb1d3d97_c_7130.png', '691be24e962d34eb4472da90_c_11292.png',
+                   '691be24e0afc9c0f75ff097c_c_16564.png', '691be24eea51a7384061698b_c_19431.png', '691be24ee3a8c903c6bf3ab0_c_1887.png'];
+  var MIGO_SRC  = ['691be24e7e99d28670266a13_N_2818.png', '691be24eafcfe74681d63ca1_n_6672.png', '691be24e19872724aa3ba4ad_N_9770.png',
+                   '691be24ee043e99baed366a1_n_17763.png'];
+
+  function loadImages(list) {
+    return list.map(function(f) { var i = new Image(); i.decoding = 'async'; i.src = CDN + f; return i; });
+  }
+  var cloakImgs = loadImages(CLOAK_SRC);
+  var migoImgs = loadImages(MIGO_SRC);
+  function imgReady(i) { return i && i.complete && i.naturalWidth > 0; }
+
+  // Pixel-art fallbacks, used if a sprite can't load.
+  var PIX = {
+    cloak: { rows: ['..HHHH..', '.HHHHHH.', 'HHSSSSHH', 'HHSESEHH', 'HHSSSSHH', 'HHHSSHHH', '.HHHHHH.', 'HHHHHHHH'],
+             colors: { H: '#2b2f45', S: '#d9b38c', E: '#111' } },
+    migo:  { rows: ['..BBBB..', '.BBBBBB.', '.SSSSSS.', '.SESSES.', '.SSSSSS.', '.SSMMSS.', '..SSSS..', '..CCCC..'],
+             colors: { B: '#f4f1e6', S: '#e0b48a', E: '#111', M: '#8a3b2b', C: '#2f6fe0' } }
+  };
+
+  // =====================================================================
+  // CANVAS + SCENERY
+  // =====================================================================
+  var cvs = document.getElementById('game');
+  var ctx = cvs.getContext('2d');
+  var W = 0, H = 0, DPR = 1, horizonY = 0, R = 40, TOP = 70;
+  var skyline = null, stars = [];
+
+  function resize() {
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth; H = window.innerHeight;
+    cvs.width = Math.round(W * DPR); cvs.height = Math.round(H * DPR);
+    cvs.style.width = W + 'px'; cvs.style.height = H + 'px';
+    horizonY = Math.round(H * 0.76);
+    R = Math.max(30, Math.min(72, Math.min(W, H) * 0.065));
+    TOP = W < 520 ? 60 : 72;
+    buildSkyline();
+    if (!stars.length) {
+      for (var i = 0; i < 140; i++) stars.push({ x: Math.random(), y: Math.random() * 0.7, s: Math.random() * 1.6 + 0.4, p: Math.random() * 6.28 });
+    }
+  }
+
+  function buildSkyline() {
+    skyline = document.createElement('canvas');
+    skyline.width = Math.round(W * DPR); skyline.height = Math.round(H * DPR);
+    var g = skyline.getContext('2d');
+    g.scale(DPR, DPR);
+    // two layers of buildings: far (dim) and near (darker, taller)
+    [[0.5, '#140f5a', 0.10, 0.26], [1, '#0a0738', 0.06, 0.20]].forEach(function(layer, li) {
+      var x = -20, seed = li * 997 + 13;
+      function rnd() { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; }
+      while (x < W + 20) {
+        var bw = 30 + rnd() * 70;
+        var bh = H * (layer[2] + rnd() * layer[3]);
+        var top = horizonY - bh;
+        g.fillStyle = layer[1];
+        g.fillRect(x, top, bw, bh + 2);
+        if (rnd() > 0.7) { g.fillRect(x + bw * 0.4, top - 14, 3, 14); } // antenna
+        // lit windows
+        for (var wy = top + 8; wy < horizonY - 8; wy += 12) {
+          for (var wx = x + 6; wx < x + bw - 6; wx += 10) {
+            if (rnd() > (li ? 0.82 : 0.9)) {
+              g.fillStyle = rnd() > 0.5 ? 'rgba(255, 200, 90,' + (0.35 + li * 0.3) + ')' : 'rgba(0, 200, 255,' + (0.3 + li * 0.25) + ')';
+              g.fillRect(wx, wy, 4, 5);
+            }
+          }
+        }
+        x += bw + 2 + rnd() * 6;
+      }
+    });
+  }
+
+  function drawBackground(t) {
+    var sky = ctx.createLinearGradient(0, 0, 0, horizonY);
+    sky.addColorStop(0, chaosActive ? '#1a0430' : '#05032e');
+    sky.addColorStop(0.6, chaosActive ? '#3a0a4a' : '#160d6b');
+    sky.addColorStop(1, chaosActive ? '#6b0f4a' : '#4a1a8a');
+    ctx.fillStyle = sky; ctx.fillRect(0, 0, W, horizonY);
+
+    for (var i = 0; i < stars.length; i++) {
+      var s = stars[i];
+      ctx.globalAlpha = 0.35 + 0.45 * Math.sin(t * 1.5 + s.p) * Math.sin(t * 1.5 + s.p);
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(s.x * W, s.y * horizonY, s.s, s.s);
+    }
+    ctx.globalAlpha = 1;
+
+    // neon sun
+    var sunR = Math.min(W, H) * 0.16, sx = W * 0.5, sy = horizonY - sunR * 0.35;
+    var sun = ctx.createLinearGradient(0, sy - sunR, 0, sy + sunR);
+    sun.addColorStop(0, '#ffd35a'); sun.addColorStop(0.5, '#ff6a3d'); sun.addColorStop(1, '#d1007a');
+    ctx.save();
+    ctx.shadowColor = 'rgba(255, 106, 61, 0.6)'; ctx.shadowBlur = 40;
+    ctx.fillStyle = sun;
+    ctx.beginPath(); ctx.arc(sx, sy, sunR, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+    ctx.fillStyle = chaosActive ? '#3a0a4a' : '#2a1478';
+    for (var k = 0; k < 6; k++) {
+      var by = sy + sunR * (0.05 + k * 0.16);
+      ctx.fillRect(sx - sunR, by, sunR * 2, 2 + k * 1.4);
+    }
+
+    if (skyline) ctx.drawImage(skyline, 0, 0, W, H);
+
+    // perspective grid floor
+    ctx.fillStyle = '#07052a'; ctx.fillRect(0, horizonY, W, H - horizonY);
+    ctx.strokeStyle = chaosActive ? 'rgba(255, 59, 92, 0.45)' : 'rgba(0, 163, 255, 0.4)';
+    ctx.lineWidth = 1;
+    var vx = W / 2;
+    for (var gx = -12; gx <= 12; gx++) {
+      ctx.beginPath(); ctx.moveTo(vx + gx * 30, horizonY); ctx.lineTo(vx + gx * W * 0.22, H); ctx.stroke();
+    }
+    var off = (t * 0.6) % 1;
+    for (var gl = 0; gl < 12; gl++) {
+      var f = (gl + off) / 12, y = horizonY + (H - horizonY) * f * f;
+      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+    }
+    ctx.fillStyle = chaosActive ? 'rgba(255, 59, 92, 0.8)' : 'rgba(235, 0, 255, 0.7)';
+    ctx.fillRect(0, horizonY - 1, W, 2);
+  }
+
+  // =====================================================================
+  // AUDIO (tiny Web Audio synth, no files)
+  // =====================================================================
+  var ac = null, muted = localStorage.getItem('cloakhunt_muted') === '1';
+  function audio() {
+    if (!ac) { try { ac = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { ac = null; } }
+    if (ac && ac.state === 'suspended') ac.resume();
+    return ac;
+  }
+  function tone(freq, dur, type, vol, slideTo, delay) {
+    if (muted || !audio()) return;
+    var t0 = ac.currentTime + (delay || 0);
+    var o = ac.createOscillator(), g = ac.createGain();
+    o.type = type || 'square'; o.frequency.setValueAtTime(freq, t0);
+    if (slideTo) o.frequency.exponentialRampToValueAtTime(slideTo, t0 + dur);
+    g.gain.setValueAtTime(vol || 0.08, t0); g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    o.connect(g); g.connect(ac.destination); o.start(t0); o.stop(t0 + dur + 0.02);
+  }
+  function noise(dur, vol) {
+    if (muted || !audio()) return;
+    var len = Math.floor(ac.sampleRate * dur), buf = ac.createBuffer(1, len, ac.sampleRate), d = buf.getChannelData(0);
+    for (var i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / len);
+    var s = ac.createBufferSource(), g = ac.createGain();
+    g.gain.value = vol || 0.12; s.buffer = buf; s.connect(g); g.connect(ac.destination); s.start();
+  }
+  var sfx = {
+    shot: function() { noise(0.09, 0.14); tone(220, 0.08, 'square', 0.05, 90); },
+    empty: function() { tone(900, 0.03, 'square', 0.04); },
+    hit: function(c) { tone(520 + Math.min(c, 10) * 40, 0.12, 'square', 0.07, 1040 + Math.min(c, 10) * 60); },
+    bonus: function() { [660, 880, 1320].forEach(function(f, i) { tone(f, 0.12, 'triangle', 0.08, null, i * 0.07); }); },
+    friendly: function() { tone(160, 0.35, 'sawtooth', 0.08, 70); },
+    escape: function() { tone(520, 0.4, 'triangle', 0.06, 140); },
+    wave: function() { [392, 523, 659, 784].forEach(function(f, i) { tone(f, 0.12, 'square', 0.05, null, i * 0.09); }); },
+    chaos: function() { tone(90, 0.6, 'sawtooth', 0.08, 900); noise(0.4, 0.08); },
+    over: function() { [392, 330, 262, 196].forEach(function(f, i) { tone(f, 0.25, 'triangle', 0.07, null, i * 0.18); }); }
+  };
+
+  // =====================================================================
+  // GAME STATE
+  // =====================================================================
+  var state = 'title';      // title | banner | play | between | over
+  var paused = false;
+  var score = 0, wave = 0, hearts = MAX_HEARTS, combo = 0, bestCombo = 0;
+  var shots = 0, hits = 0, ammo = 0, ammoMax = 0;
+  var targets = [], queue = [], popups = [], particles = [], flashes = [];
+  var spawnTimer = 0, stateTimer = 0, chaosActive = false;
+  var waveCloaks = 0, waveCloakHits = 0;
+  var mouse = { x: -100, y: -100, on: false };
+  var playerName = '', playerEmail = '', playerWallet = '';
+
+  function rand(a, b) { return a + Math.random() * (b - a); }
+  function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+  function waveFactor() { return 1 + (wave - 1) * 0.1; }
+  function comboMult() { return Math.min(3, 1 + Math.floor(combo / 3) * 0.5); }
+
+  function startGame() {
+    score = 0; wave = 0; hearts = MAX_HEARTS; combo = 0; bestCombo = 0; shots = 0; hits = 0;
+    targets = []; popups = []; particles = []; flashes = [];
+    showScreen(null);
+    document.body.classList.add('playing');
+    el('hud').hidden = false; el('ammo').hidden = false;
+    audio();
+    nextWave();
+  }
+
+  function nextWave() {
+    wave++;
+    chaosActive = wave % 5 === 0;
+    var cloaks = Math.min(2 + Math.floor((wave - 1) / 2), 9);
+    var list = [];
+    for (var i = 0; i < cloaks; i++) list.push('cloak');
+    if (wave >= 2 && Math.random() < Math.min(0.25 + wave * 0.05, 0.7)) list.push('migo');
+    if (wave >= 6 && Math.random() < 0.45) list.push('migo');
+    if (wave >= 2 && Math.random() < 0.35) list.push('btc');
+    if (chaosActive || (wave >= 4 && Math.random() < 0.12)) list.push('chaos');
+    // shuffle, but never open the wave with a Migo
+    for (var j = list.length - 1; j > 0; j--) { var k = Math.floor(Math.random() * (j + 1)); var tmp = list[j]; list[j] = list[k]; list[k] = tmp; }
+    if (list[0] === 'migo') { var ci = list.indexOf('cloak'); list[0] = 'cloak'; list[ci] = 'migo'; }
+    queue = list;
+    waveCloaks = cloaks; waveCloakHits = 0;
+    ammoMax = ammo = cloaks + 2 + (list.indexOf('btc') >= 0 ? 1 : 0) + (list.indexOf('chaos') >= 0 ? 1 : 0);
+    spawnTimer = 0.3;
+    state = 'banner'; stateTimer = 1.7;
+    showBanner(chaosActive ? 'CHAOS WAVE' : 'WAVE ' + wave,
+               chaosActive ? 'The Chaos Agent scrambled the sky!' : (wave === 1 ? 'Blast the Cloaks. Spare the Migos.' : cloaks + ' Cloaks incoming'),
+               chaosActive);
+    if (chaosActive) sfx.chaos(); else sfx.wave();
+    updateHud();
+  }
+
+  function spawn(type) {
+    var speed = Math.min(W, H) * 0.30 * Math.min(1 + (wave - 1) * 0.07, 2.3);
+    if (type === 'btc') speed *= 1.5;
+    if (type === 'chaos') speed *= 1.7;
+    if (chaosActive) speed *= 1.2;
+    var ang = rand(-150, -30) * Math.PI / 180;
+    var r = type === 'btc' ? R * 0.75 : type === 'chaos' ? R * 0.9 : R;
+    var life = Math.max(3.2, 7 - wave * 0.25) * (type === 'btc' || type === 'chaos' ? 0.6 : 1);
+    targets.push({
+      type: type, x: rand(W * 0.12, W * 0.88), y: horizonY + r * 0.3, r: r,
+      vx: Math.cos(ang) * speed, vy: Math.sin(ang) * speed,
+      age: 0, life: life, state: 'fly', rot: 0, turn: rand(0.3, 0.6),
+      wa: rand(20, 60), wf: rand(2, 5),
+      img: type === 'cloak' ? pick(cloakImgs) : type === 'migo' ? pick(migoImgs) : null
+    });
+  }
+
+  function maxActive() { return 2 + Math.floor(wave / 4); }
+  function flying() { return targets.filter(function(t) { return t.state === 'fly'; }); }
+
+  function fleeAll() {
+    flying().forEach(function(t) { flee(t, 1.6); });
+    queue = []; // unspawned targets never appear
+  }
+  function flee(t, mult) {
+    var sp = Math.max(Math.hypot(t.vx, t.vy), Math.min(W, H) * 0.35) * (mult || 1.3);
+    t.state = 'escape'; t.vx = t.vx * 0.3; t.vy = -sp;
+  }
+
+  function shoot(x, y) {
+    if (paused || state === 'title' || state === 'over') return;
+    if (state !== 'play') return;
+    if (ammo <= 0) { sfx.empty(); return; }
+    ammo--; shots++;
+    sfx.shot();
+    flashes.push({ x: x, y: y, t: 0 });
+    var hitT = null;
+    for (var i = targets.length - 1; i >= 0; i--) {
+      var t = targets[i];
+      if (t.state === 'hit') continue;
+      if (Math.hypot(t.x - x, t.y - y) <= t.r * 1.08) { hitT = t; break; }
+    }
+    if (hitT) onHit(hitT); else { combo = 0; }
+    if (ammo === 0 && flying().length) {
+      setTimeout(function() { if (state === 'play') { fleeAll(); popup(W / 2, H * 0.3, 'OUT OF BEANS!', '#ff8a00', 1.3); } }, 250);
+    }
+    updateHud();
+  }
+
+  function onHit(t) {
+    t.state = 'hit'; t.vy = -200; t.vx *= 0.2;
+    burst(t.x, t.y, t.type);
+    if (t.type === 'migo') {
+      combo = 0; loseHeart();
+      popup(t.x, t.y, 'FRIENDLY FIRE!', '#33c3ff', 1.2);
+      sfx.friendly();
+      return;
+    }
+    hits++; combo++; bestCombo = Math.max(bestCombo, combo);
+    var pts;
+    if (t.type === 'cloak') {
+      waveCloakHits++;
+      pts = Math.round(100 * waveFactor() * comboMult());
+      popup(t.x, t.y, '+' + pts + (comboMult() > 1 ? ' x' + comboMult() : ''), '#FFD700', 1);
+      sfx.hit(combo);
+    } else if (t.type === 'btc') {
+      pts = Math.round(500 * waveFactor());
+      popup(t.x, t.y, '+' + pts + ' BITCOIN!', '#f7931a', 1.2);
+      sfx.bonus();
+    } else {
+      pts = Math.round(1000 * waveFactor());
+      var healed = hearts < MAX_HEARTS;
+      if (healed) hearts++;
+      popup(t.x, t.y, '+' + pts + (healed ? ' +❤' : '') + ' CHAOS!', '#ff4b6a', 1.4);
+      sfx.bonus(); sfx.chaos();
+    }
+    score += pts;
+  }
+
+  function loseHeart() {
+    hearts = Math.max(0, hearts - 1);
+    updateHud();
+    if (hearts === 0) gameOver();
+  }
+
+  function onEscape(t) {
+    if (t.type !== 'cloak' || state !== 'play') return;
+    combo = 0;
+    popup(Math.max(80, Math.min(W - 80, t.x)), TOP + 30, 'ESCAPED!', '#ff3b5c', 1);
+    sfx.escape();
+    loseHeart();
+  }
+
+  function endWave() {
+    var bonus = 0;
+    if (waveCloakHits === waveCloaks) {
+      bonus = 500 * wave;
+      score += bonus;
+      popup(W / 2, H * 0.36, 'PERFECT! +' + bonus, '#00ff88', 1.6);
+      sfx.bonus();
+    }
+    state = 'between'; stateTimer = bonus ? 1.6 : 1.0;
+    updateHud();
+  }
+
+  function gameOver() {
+    if (state === 'over') return;
+    state = 'over'; chaosActive = false;
+    sfx.over();
+    document.body.classList.remove('playing');
+    setTimeout(showGameOver, 900);
+  }
+
+  // =====================================================================
+  // EFFECTS
+  // =====================================================================
+  function popup(x, y, text, color, scale) { popups.push({ x: x, y: y, text: text, color: color, t: 0, s: scale || 1 }); }
+  function burst(x, y, type) {
+    var cols = type === 'migo' ? ['#33c3ff', '#ffffff'] : type === 'btc' ? ['#f7931a', '#ffe680'] : type === 'chaos' ? ['#ff4b6a', '#EB00FF'] : ['#d58a4a', '#7a3f17', '#ff3b5c'];
+    for (var i = 0; i < 18; i++) {
+      var a = Math.random() * Math.PI * 2, sp = rand(120, 380);
+      particles.push({ x: x, y: y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, t: 0, life: rand(0.4, 0.8), c: pick(cols), s: rand(3, 7) });
+    }
+  }
+
+  // =====================================================================
+  // UPDATE
+  // =====================================================================
+  function update(dt) {
+    if (state === 'banner') {
+      stateTimer -= dt;
+      if (stateTimer <= 0) { hideBanner(); state = 'play'; }
+    } else if (state === 'between') {
+      stateTimer -= dt;
+      if (stateTimer <= 0) nextWave();
+    } else if (state === 'play') {
+      spawnTimer -= dt;
+      if (queue.length && spawnTimer <= 0 && flying().length < maxActive()) {
+        spawn(queue.shift());
+        spawnTimer = Math.max(0.45, 1.1 - wave * 0.05);
+      }
+    }
+
+    for (var i = targets.length - 1; i >= 0; i--) {
+      var t = targets[i];
+      t.age += dt;
+      if (t.state === 'fly') {
+        if (chaosActive) {
+          t.turn -= dt;
+          if (t.turn <= 0) {
+            var sp = Math.hypot(t.vx, t.vy), a = Math.random() * Math.PI * 2;
+            t.vx = Math.cos(a) * sp; t.vy = Math.sin(a) * sp; t.turn = rand(0.3, 0.6);
+          }
+        }
+        t.x += t.vx * dt;
+        t.y += t.vy * dt + Math.sin(t.age * t.wf) * t.wa * dt;
+        if (t.x < t.r) { t.x = t.r; t.vx = Math.abs(t.vx); }
+        if (t.x > W - t.r) { t.x = W - t.r; t.vx = -Math.abs(t.vx); }
+        if (t.y < TOP + t.r) { t.y = TOP + t.r; t.vy = Math.abs(t.vy); }
+        if (t.y > horizonY - t.r * 0.6 && t.age > 0.6) { t.y = horizonY - t.r * 0.6; t.vy = -Math.abs(t.vy); }
+        if (t.age > t.life) flee(t);
+      } else if (t.state === 'escape') {
+        t.x += t.vx * dt; t.y += t.vy * dt;
+        if (t.y < -t.r * 2) { targets.splice(i, 1); onEscape(t); continue; }
+      } else { // hit: tumble and fall
+        t.vy += 1500 * dt; t.rot += 9 * dt;
+        t.x += t.vx * dt; t.y += t.vy * dt;
+        if (t.y > H + t.r * 2) { targets.splice(i, 1); continue; }
+      }
+    }
+
+    if (state === 'play' && !queue.length && !targets.some(function(t) { return t.state !== 'hit'; })) endWave();
+
+    for (var p = particles.length - 1; p >= 0; p--) {
+      var q = particles[p]; q.t += dt; q.vy += 700 * dt; q.x += q.vx * dt; q.y += q.vy * dt;
+      if (q.t > q.life) particles.splice(p, 1);
+    }
+    for (var u = popups.length - 1; u >= 0; u--) { popups[u].t += dt; popups[u].y -= 40 * dt; if (popups[u].t > 1.1) popups.splice(u, 1); }
+    for (var f = flashes.length - 1; f >= 0; f--) { flashes[f].t += dt; if (flashes[f].t > 0.25) flashes.splice(f, 1); }
+  }
+
+  // =====================================================================
+  // DRAW
+  // =====================================================================
+  function drawPixels(map, r) {
+    var n = map.rows.length, cell = (r * 1.5) / n, ox = -cell * n / 2, oy = -cell * n / 2;
+    for (var y = 0; y < n; y++) for (var x = 0; x < map.rows[y].length; x++) {
+      var c = map.colors[map.rows[y][x]];
+      if (c) { ctx.fillStyle = c; ctx.fillRect(ox + x * cell, oy + y * cell, Math.ceil(cell), Math.ceil(cell)); }
+    }
+  }
+
+  function drawTarget(t) {
+    ctx.save();
+    ctx.translate(t.x, t.y);
+    ctx.rotate(t.rot);
+    if (t.state === 'hit') ctx.globalAlpha = 0.85;
+    var r = t.r;
+    if (t.type === 'btc') {
+      ctx.shadowColor = 'rgba(247, 147, 26, 0.8)'; ctx.shadowBlur = 18;
+      var g = ctx.createRadialGradient(-r * 0.3, -r * 0.3, r * 0.1, 0, 0, r);
+      g.addColorStop(0, '#ffe680'); g.addColorStop(1, '#f7931a');
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 2); ctx.fill();
+      ctx.shadowBlur = 0;
+      ctx.fillStyle = '#fff'; ctx.font = 'bold ' + Math.round(r * 1.2) + 'px Inter, sans-serif';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('₿', 0, r * 0.06);
+    } else if (t.type === 'chaos') {
+      ctx.shadowColor = 'rgba(255, 75, 106, 0.9)'; ctx.shadowBlur = 24;
+      var cg = ctx.createRadialGradient(-r * 0.3, -r * 0.3, r * 0.1, 0, 0, r);
+      cg.addColorStop(0, '#ff4b6a'); cg.addColorStop(1, '#6b0f8a');
+      ctx.fillStyle = cg; ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 2); ctx.fill();
+      ctx.shadowBlur = 0;
+      ctx.fillStyle = '#fff'; ctx.font = Math.round(r * 1.05) + 'px sans-serif';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('⚡', 0, r * 0.05);
+      ctx.font = Math.round(r * 0.32) + 'px Silkscreen, monospace'; ctx.fillStyle = '#ffd0da';
+      ctx.fillText('CHAOS', 0, r * 1.35);
+    } else {
+      var ring = t.type === 'cloak' ? '#ff3b5c' : '#33c3ff';
+      ctx.fillStyle = '#0a0d34';
+      ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 2); ctx.fill();
+      ctx.save();
+      ctx.beginPath(); ctx.arc(0, 0, r * 0.92, 0, Math.PI * 2); ctx.clip();
+      if (imgReady(t.img)) {
+        ctx.imageSmoothingEnabled = false;
+        ctx.drawImage(t.img, -r * 0.92, -r * 0.92, r * 1.84, r * 1.84);
+      } else {
+        drawPixels(PIX[t.type], r);
+      }
+      ctx.restore();
+      ctx.shadowColor = ring; ctx.shadowBlur = 16;
+      ctx.lineWidth = Math.max(3, r * 0.12); ctx.strokeStyle = ring;
+      ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 2); ctx.stroke();
+      ctx.shadowBlur = 0;
+      // badge: ! for Cloaks, heart for Migos
+      var bx = r * 0.72, by = r * 0.72, br = r * 0.3;
+      ctx.fillStyle = ring; ctx.beginPath(); ctx.arc(bx, by, br, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#fff'; ctx.font = 'bold ' + Math.round(br * 1.3) + 'px Inter, sans-serif';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText(t.type === 'cloak' ? '!' : '♥', bx, by + 1);
+    }
+    ctx.restore();
+  }
+
+  function drawCrosshair(x, y) {
+    ctx.save();
+    ctx.strokeStyle = ammo > 0 ? '#FFD700' : '#ff3b5c'; ctx.lineWidth = 2;
+    ctx.shadowColor = ctx.strokeStyle; ctx.shadowBlur = 8;
+    ctx.beginPath(); ctx.arc(x, y, 16, 0, Math.PI * 2); ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(x - 26, y); ctx.lineTo(x - 8, y); ctx.moveTo(x + 8, y); ctx.lineTo(x + 26, y);
+    ctx.moveTo(x, y - 26); ctx.lineTo(x, y - 8); ctx.moveTo(x, y + 8); ctx.lineTo(x, y + 26);
+    ctx.stroke();
+    ctx.fillStyle = ctx.strokeStyle; ctx.fillRect(x - 1.5, y - 1.5, 3, 3);
+    ctx.restore();
+  }
+
+  function draw(time) {
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    drawBackground(time);
+    targets.forEach(drawTarget);
+    particles.forEach(function(q) {
+      ctx.globalAlpha = 1 - q.t / q.life; ctx.fillStyle = q.c; ctx.fillRect(q.x, q.y, q.s, q.s);
+    });
+    ctx.globalAlpha = 1;
+    flashes.forEach(function(f) {
+      var k = f.t / 0.25;
+      ctx.strokeStyle = 'rgba(255, 230, 150,' + (1 - k) + ')'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.arc(f.x, f.y, 8 + k * 30, 0, Math.PI * 2); ctx.stroke();
+    });
+    popups.forEach(function(p) {
+      ctx.globalAlpha = Math.max(0, 1 - p.t / 1.1);
+      ctx.font = Math.round(18 * p.s) + 'px Silkscreen, monospace';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(0,0,0,0.6)'; ctx.strokeText(p.text, p.x, p.y);
+      ctx.fillStyle = p.color; ctx.fillText(p.text, p.x, p.y);
+    });
+    ctx.globalAlpha = 1;
+    if (mouse.on && document.body.classList.contains('playing')) drawCrosshair(mouse.x, mouse.y);
+  }
+
+  var last = performance.now();
+  function frame(now) {
+    var dt = Math.min((now - last) / 1000, 0.05);
+    last = now;
+    if (!paused) update(dt);
+    draw(now / 1000);
+    requestAnimationFrame(frame);
+  }
+
+  // =====================================================================
+  // HUD + SCREENS
+  // =====================================================================
+  function el(id) { return document.getElementById(id); }
+  function updateHud() {
+    el('hud-score').textContent = score.toLocaleString();
+    el('hud-wave').textContent = wave;
+    var hs = '';
+    for (var i = 0; i < MAX_HEARTS; i++) hs += i < hearts ? '❤' : '<span class="empty">❤</span>';
+    el('hud-hearts').innerHTML = hs;
+    el('hud-combo').textContent = combo >= 3 ? 'COMBO x' + comboMult() : '';
+    var beans = el('ammo-beans'), bh = '';
+    for (var b = 0; b < ammoMax; b++) bh += '<span class="bean' + (b < ammo ? '' : ' spent') + '"></span>';
+    beans.innerHTML = bh;
+  }
+
+  var returnTo = 'screen-title';
+  function showScreen(id) {
+    ['screen-title', 'screen-howto', 'screen-pause', 'screen-over', 'screen-lb'].forEach(function(s) { el(s).hidden = s !== id; });
+  }
+  function showBanner(big, small, chaos) {
+    el('banner-big').textContent = big; el('banner-small').textContent = small;
+    el('banner').classList.toggle('chaos', !!chaos); el('banner').hidden = false;
+  }
+  function hideBanner() { el('banner').hidden = true; }
+
+  function setPaused(p) {
+    if (state === 'title' || state === 'over') return;
+    paused = p;
+    showScreen(p ? 'screen-pause' : null);
+    document.body.classList.toggle('playing', !p);
+  }
+
+  function toMenu() {
+    paused = false; state = 'title'; chaosActive = false;
+    targets = []; queue = []; popups = []; particles = [];
+    el('hud').hidden = true; el('ammo').hidden = true; hideBanner();
+    document.body.classList.remove('playing');
+    showScreen('screen-title');
+  }
+
+  function showGameOver() {
+    var acc = shots ? Math.round(hits / shots * 100) : 0;
+    var best = Math.max(score, parseInt(localStorage.getItem('cloakhunt_best') || '0', 10));
+    localStorage.setItem('cloakhunt_best', String(best));
+    el('over-score').textContent = score.toLocaleString();
+    el('over-wave').textContent = wave;
+    el('over-acc').textContent = acc + '%';
+    el('over-best').textContent = best.toLocaleString();
+    el('hud').hidden = true; el('ammo').hidden = true; hideBanner();
+    showScreen('screen-over');
+    var status = el('over-status');
+    status.className = 'save-status';
+    if (score <= 0) { status.textContent = ''; return; }
+    status.textContent = LB_URL ? 'Saving score...' : 'Score saved on this device.';
+    submitScore({ name: playerName || 'Anon', score: score, level: wave, accuracy: acc, email: playerEmail, wallet: playerWallet })
+      .then(function(where) {
+        if (!LB_URL) return;
+        status.textContent = where === 'global' ? 'Score posted to the global leaderboard!' : 'Couldn\'t reach the leaderboard. Saved on this device.';
+        if (where === 'global') status.className = 'save-status ok';
+      });
+  }
+
+  // =====================================================================
+  // LEADERBOARD (shared arcade Apps Script; falls back to this device)
+  // =====================================================================
+  function localScores() { try { return JSON.parse(localStorage.getItem(LOCAL_LB_KEY) || '[]'); } catch (e) { return []; } }
+  function localTop(period) {
+    var cutoff = period === 'day' ? Date.now() - 864e5 : period === 'week' ? Date.now() - 7 * 864e5 : 0;
+    return localScores().filter(function(s) { return !cutoff || s.ts >= cutoff; })
+      .sort(function(a, b) { return b.score - a.score; }).slice(0, 25);
+  }
+  function submitScore(entry) {
+    var list = localScores();
+    list.push({ name: entry.name, score: entry.score, level: entry.level, ts: Date.now() });
+    list.sort(function(a, b) { return b.score - a.score; });
+    localStorage.setItem(LOCAL_LB_KEY, JSON.stringify(list.slice(0, 100)));
+    if (!LB_URL) return Promise.resolve('local');
+    var body = { action: 'addScore', game: GAME_ID, character: '' };
+    Object.keys(entry).forEach(function(k) { body[k] = entry[k]; });
+    // text/plain avoids a CORS preflight, which Apps Script can't answer.
+    return fetch(LB_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) })
+      .then(function(r) { return r.json(); })
+      .then(function(d) { return d && d.success ? 'global' : 'local'; })
+      .catch(function() { return 'local'; });
+  }
+  function fetchScores(period) {
+    if (!LB_URL) return Promise.resolve({ global: false, rows: localTop(period) });
+    var url = LB_URL + '?action=getScores&game=' + GAME_ID + '&limit=25&period=' + encodeURIComponent(period);
+    return fetch(url).then(function(r) { return r.json(); })
+      .then(function(d) { if (!d || !d.success) throw new Error('bad'); return { global: true, rows: d.scores || [] }; })
+      .catch(function() { return { global: false, rows: localTop(period), failed: true }; });
+  }
+  function esc(s) { return String(s).replace(/[&<>"']/g, function(c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function renderLb(period) {
+    document.querySelectorAll('.lb-tab').forEach(function(b) { b.classList.toggle('active', b.getAttribute('data-period') === period); });
+    var box = el('lb-content'), note = el('lb-note');
+    box.innerHTML = '<div class="lb-empty">Loading...</div>'; note.textContent = '';
+    fetchScores(period).then(function(res) {
+      if (!res.rows.length) { box.innerHTML = '<div class="lb-empty">No scores yet. Be the first!</div>'; }
+      else {
+        var me = (playerName || '').toLowerCase(), html = '<table class="lb-table"><thead><tr><th>#</th><th>Player</th><th>Wave</th><th>Score</th></tr></thead><tbody>';
+        res.rows.forEach(function(r, i) {
+          html += '<tr' + (me && String(r.name).toLowerCase() === me ? ' class="me"' : '') + '><td>' + (i + 1) + '</td><td>' + esc(r.name) + '</td><td>' + (r.level || '-') + '</td><td>' + Number(r.score).toLocaleString() + '</td></tr>';
+        });
+        box.innerHTML = html + '</tbody></table>';
+      }
+      note.textContent = res.global ? 'Global leaderboard' : res.failed ? 'Leaderboard offline. Showing scores from this device.' : 'Scores from this device';
+    });
+  }
+  function openLb(from) { returnTo = from; showScreen('screen-lb'); renderLb('all'); }
+
+  // =====================================================================
+  // INPUT + WIRING
+  // =====================================================================
+  if (window.matchMedia('(pointer: fine)').matches) document.body.classList.add('fine-pointer');
+
+  cvs.addEventListener('pointermove', function(e) { mouse.x = e.clientX; mouse.y = e.clientY; mouse.on = e.pointerType === 'mouse'; });
+  cvs.addEventListener('pointerleave', function() { mouse.on = false; });
+  cvs.addEventListener('pointerdown', function(e) {
+    e.preventDefault();
+    mouse.x = e.clientX; mouse.y = e.clientY; mouse.on = e.pointerType === 'mouse';
+    shoot(e.clientX, e.clientY);
+  });
+  cvs.addEventListener('contextmenu', function(e) { e.preventDefault(); });
+
+  document.addEventListener('keydown', function(e) {
+    if (e.target && e.target.tagName === 'INPUT') return;
+    if (e.key === 'p' || e.key === 'P' || e.key === 'Escape') { if (state !== 'title' && state !== 'over') setPaused(!paused); }
+    if (e.key === 'm' || e.key === 'M') toggleMute();
+  });
+  document.addEventListener('visibilitychange', function() { if (document.hidden && !paused) setPaused(true); });
+  window.addEventListener('resize', resize);
+
+  function toggleMute() {
+    muted = !muted; localStorage.setItem('cloakhunt_muted', muted ? '1' : '0');
+    el('btn-mute').innerHTML = muted ? '&#128263;' : '&#128266;';
+  }
+  el('btn-mute').innerHTML = muted ? '&#128263;' : '&#128266;';
+  el('btn-mute').addEventListener('click', toggleMute);
+  el('btn-pause').addEventListener('click', function() { setPaused(true); });
+  el('btn-resume').addEventListener('click', function() { setPaused(false); });
+  el('btn-quit').addEventListener('click', toMenu);
+
+  var nameIn = el('in-name'), emailIn = el('in-email'), walletIn = el('in-wallet');
+  nameIn.value = localStorage.getItem('cloakhunt_name') || '';
+  emailIn.value = localStorage.getItem('cloakhunt_email') || '';
+  walletIn.value = localStorage.getItem('cloakhunt_wallet') || '';
+  function readPlayer() {
+    playerName = nameIn.value.replace(/[<>"'&]/g, '').trim().slice(0, 20) || 'Anon';
+    playerEmail = emailIn.value.trim(); playerWallet = walletIn.value.trim();
+    localStorage.setItem('cloakhunt_name', playerName === 'Anon' ? '' : playerName);
+    localStorage.setItem('cloakhunt_email', playerEmail);
+    localStorage.setItem('cloakhunt_wallet', playerWallet);
+  }
+  el('btn-play').addEventListener('click', function() { readPlayer(); startGame(); });
+  [nameIn, emailIn, walletIn].forEach(function(i) { i.addEventListener('keydown', function(e) { if (e.key === 'Enter') { readPlayer(); startGame(); } }); });
+  el('btn-again').addEventListener('click', startGame);
+  el('btn-over-menu').addEventListener('click', toMenu);
+  el('btn-howto').addEventListener('click', function() { returnTo = 'screen-title'; showScreen('screen-howto'); });
+  el('btn-lb').addEventListener('click', function() { readPlayer(); openLb('screen-title'); });
+  el('btn-over-lb').addEventListener('click', function() { openLb('screen-over'); });
+  document.querySelectorAll('.lb-tab').forEach(function(b) { b.addEventListener('click', function() { renderLb(b.getAttribute('data-period')); }); });
+  document.querySelectorAll('[data-back]').forEach(function(b) { b.addEventListener('click', function() { showScreen(returnTo); }); });
+
+  // test hook (harmless in production): lets automated checks inspect state
+  window.__cloakhunt = { get state() { return state; }, get targets() { return targets; }, get score() { return score; }, get hearts() { return hearts; }, get wave() { return wave; }, get ammo() { return ammo; }, shoot: shoot };
+
+  resize();
+  updateHud();
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

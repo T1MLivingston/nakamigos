@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Nakamigos Community Hub</title>
-  <meta name="description" content="Explore the Nakamigos community hub. Play Bean Wars, Nakamigo Man, Jeopardy and NakaNoggin, learn about the $MIGOSTR strategy token, and discover the lore.">
+  <meta name="description" content="Explore the Nakamigos community hub. Play Cloak Hunt, Bean Wars, Nakamigo Man, Jeopardy and NakaNoggin, learn about the $MIGOSTR strategy token, and discover the lore.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Inter:wght@400;500;600;700&family=VT323&display=swap" rel="stylesheet">
@@ -885,6 +885,13 @@
     .naka-game-card { cursor: default; }
     .naka-game-poster-link { display: block; }
     .naka-game-card .naka-game-actions { padding: 0 20px 20px; }
+    /* Featured (newest) game: a 2x2 tile on desktop, full row on tablet */
+    .naka-games-grid .naka-game-card--featured { grid-column: span 2; grid-row: span 2; }
+    .naka-games-grid .naka-game-card--featured .naka-game-poster-link { flex: 1; display: flex; }
+    .naka-games-grid .naka-game-card--featured .naka-game-poster { height: 100%; min-height: 260px; aspect-ratio: auto; object-fit: cover; }
+    .naka-games-grid .naka-game-card--featured h3 { font-size: 1.15rem; }
+    @media (max-width: 900px) { .naka-games-grid .naka-game-card--featured { grid-row: auto; } }
+    @media (max-width: 560px) { .naka-games-grid .naka-game-card--featured { grid-column: auto; } }
     .naka-howto {
       margin: auto;
       width: min(520px, calc(100vw - 32px));
@@ -1008,6 +1015,20 @@
     <h2 class="naka-heading">Game Hub</h2>
     <p class="naka-subheading">Community-built games. Pick one and play.</p>
     <div class="naka-games-grid">
+      <article class="naka-game-card naka-game-card--featured">
+        <a href="/games/cloakhunt/" class="naka-game-poster-link" aria-label="Play Cloak Hunt">
+          <img src="/games/cloakhunt/poster.svg" alt="Cloak Hunt" class="naka-game-poster">
+        </a>
+        <div class="naka-game-body">
+          <span class="naka-badge">NEW</span>
+          <h3>Cloak Hunt</h3>
+          <p>Blast the Cloaks out of the Nakamigo City sky. Spare the Migos, catch the Chaos Agent.</p>
+        </div>
+        <div class="naka-game-actions">
+          <a href="/games/cloakhunt/" class="naka-btn naka-btn--primary naka-btn--small">Play</a>
+          <button type="button" class="naka-btn naka-btn--ghost naka-btn--small" data-howto="cloakhunt">How to Play</button>
+        </div>
+      </article>
       <article class="naka-game-card">
         <a href="https://t1mlivingston.github.io/bean-wars/" target="_blank" rel="noopener noreferrer" class="naka-game-poster-link" aria-label="Play Bean Wars">
           <img src="https://cdn.prod.website-files.com/64aa957da446d8dc44869f81/69bceb92f8bdca06fea24176_cloaksvmigos.png" alt="Bean Wars - Cloaks vs Migos" class="naka-game-poster">
@@ -1063,6 +1084,20 @@
     </div>
   </section>
   <!-- ========== HOW TO PLAY DIALOGS ========== -->
+  <dialog class="naka-howto" id="howto-cloakhunt" aria-labelledby="howto-cloakhunt-title">
+    <h3 id="howto-cloakhunt-title">How to Play: Cloak Hunt</h3>
+    <ul>
+      <li><strong>Aim and fire:</strong> click on desktop or tap on your phone. Every shot uses one bean.</li>
+      <li><strong>Red rings are Cloaks:</strong> blast them. Each one that escapes costs a heart.</li>
+      <li><strong>Blue rings are Migos:</strong> hold your fire. Friendly fire costs a heart.</li>
+      <li>Bitcoin is a fast bonus target, and catching the <strong>Chaos Agent</strong> gives big points plus a heart back.</li>
+      <li>Chain hits for a combo multiplier, clear a whole wave for a Perfect bonus, and survive the Chaos Wave every 5th round.</li>
+    </ul>
+    <div class="naka-howto-actions">
+      <button type="button" class="naka-btn naka-btn--ghost naka-btn--small" data-howto-close>Close</button>
+      <a href="/games/cloakhunt/" class="naka-btn naka-btn--primary naka-btn--small">Play Cloak Hunt</a>
+    </div>
+  </dialog>
   <dialog class="naka-howto" id="howto-beanwars" aria-labelledby="howto-beanwars-title">
     <h3 id="howto-beanwars-title">How to Play: Bean Wars</h3>
     <ul>
