@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MigoStrategy ($MIGOSTR)</title>
+  <meta name="description" content="MigoStrategy ($MIGOSTR), the Nakamigos community strategy token on Base. Contract, live price, and links.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Inter:wght@400;500;600;700&family=VT323&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(ellipse at top, #0c0870 0%, #020052 45%, #01002a 100%) fixed;
+      color: #d0d4f0;
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+    a { color: #00A3FF; }
+    .nav {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(2, 0, 50, 0.85);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(0, 163, 255, 0.1);
+    }
+    .nav-inner {
+      max-width: 980px; margin: 0 auto; padding: 12px 20px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .brand img { width: 34px; height: 34px; border-radius: 50%; }
+    .brand span { font-family: 'Silkscreen', cursive; color: #fff; letter-spacing: 2px; font-size: 0.9rem; }
+    .nav a.back { font-family: 'Silkscreen', cursive; font-size: 0.7rem; text-decoration: none; color: #9498c4; }
+    .nav a.back:hover { color: #00A3FF; }
+    main { max-width: 980px; margin: 0 auto; padding: 48px 20px 80px; }
+    .hero { display: grid; grid-template-columns: 160px 1fr; gap: 32px; align-items: center; margin-bottom: 40px; }
+    .hero img { width: 160px; height: 160px; border-radius: 18px; border: 2px solid rgba(255, 138, 0, 0.4); box-shadow: 0 0 40px rgba(175, 0, 219, 0.3); }
+    .kicker { font-family: 'VT323', monospace; font-size: 1.1rem; color: #FF8A00; letter-spacing: 2px; text-transform: uppercase; }
+    h1 {
+      font-family: 'Silkscreen', cursive; font-size: clamp(2rem, 6vw, 3.2rem); line-height: 1.1;
+      background: linear-gradient(135deg, #FF8A00, #EB00FF 60%, #00A3FF);
+      -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .lede { margin-top: 10px; color: #9498c4; max-width: 560px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 28px; }
+    .card {
+      background: linear-gradient(160deg, rgba(12, 8, 64, 0.9), rgba(4, 2, 48, 0.95));
+      border: 1px solid rgba(0, 163, 255, 0.14); border-radius: 14px; padding: 18px 20px;
+    }
+    .label { font-family: 'VT323', monospace; font-size: 1rem; color: #5c608e; letter-spacing: 1px; text-transform: uppercase; }
+    .value { font-family: 'Silkscreen', cursive; font-size: 1.05rem; color: #fff; margin-top: 4px; word-break: break-all; }
+    .value.gold { color: #FFD700; }
+    .up { color: #00ff88; } .down { color: #ff4466; }
+    .contract { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .contract code { font-family: 'VT323', monospace; font-size: 1.15rem; color: #d0d4f0; word-break: break-all; }
+    .btn {
+      display: inline-block; font-family: 'Silkscreen', cursive; font-size: 0.7rem; letter-spacing: 1px;
+      padding: 9px 18px; border-radius: 8px; text-decoration: none; cursor: pointer;
+      border: 1px solid rgba(0, 163, 255, 0.3); background: transparent; color: #00A3FF;
+      transition: background 0.2s, border-color 0.2s, transform 0.2s;
+    }
+    .btn:hover { background: rgba(0, 163, 255, 0.08); border-color: #00A3FF; transform: translateY(-1px); }
+    .btn.primary { border: none; color: #fff; background: linear-gradient(135deg, #FF8A00, #AF00DB); }
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
+    h2 { font-family: 'Silkscreen', cursive; font-size: 1.1rem; color: #fff; margin: 40px 0 14px; }
+    .muted { color: #7a7ea8; font-size: 0.9rem; }
+    .chaos { border-color: rgba(255, 70, 90, 0.35); background: linear-gradient(135deg, rgba(255, 60, 60, 0.10), rgba(175, 0, 219, 0.12)); }
+    .chaos .value { color: #ff8aa0; }
+    [hidden] { display: none !important; }
+    footer { text-align: center; padding: 30px 20px; color: #444878; font-size: 0.8rem; }
+    @media (max-width: 600px) {
+      .hero { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+      .hero img { width: 120px; height: 120px; }
+    }
+    a:focus-visible, .btn:focus-visible { outline: 2px solid #00A3FF; outline-offset: 2px; }
+  </style>
+</head>
+<body>
+  <nav class="nav" aria-label="Main navigation">
+    <div class="nav-inner">
+      <a href="/" class="brand">
+        <img src="https://cdn.prod.website-files.com/64aa957da446d8dc44869f81/694e9a4fbdd7184b657c0f77_n_17763%20Small.jpeg" alt="">
+        <span>NAKAMIGOS</span>
+      </a>
+      <a href="/" class="back">&larr; Community Hub</a>
+    </div>
+  </nav>
+
+  <main>
+    <header class="hero">
+      <img src="https://cdn.prod.website-files.com/64aa957da446d8dc44869f81/694e9a4fbdd7184b657c0f77_n_17763%20Small.jpeg" alt="White Shag Nakamigo">
+      <div>
+        <div class="kicker">Strategy Token</div>
+        <h1>MigoStrategy</h1>
+        <p class="lede">$MIGOSTR is the Nakamigo.ai community's strategy token on Base. Nakamigo.ai is a community project and is not affiliated with HiFo Labs.</p>
+      </div>
+    </header>
+
+    <div class="grid">
+      <div class="card"><div class="label">Ticker</div><div class="value">$MIGOSTR</div></div>
+      <div class="card"><div class="label">Chain</div><div class="value">Base (ERC-20)</div></div>
+      <div class="card"><div class="label">Staking</div><div class="value up">Live</div></div>
+    </div>
+
+    <div class="grid" id="market" hidden>
+      <div class="card"><div class="label">Price</div><div class="value gold" id="m-price">--</div></div>
+      <div class="card"><div class="label">24h</div><div class="value" id="m-change">--</div></div>
+      <div class="card"><div class="label">Liquidity</div><div class="value" id="m-liq">--</div></div>
+      <div class="card"><div class="label">FDV</div><div class="value" id="m-fdv">--</div></div>
+    </div>
+
+    <div class="card">
+      <div class="label">Contract</div>
+      <div class="contract">
+        <code id="contract">0x4f1dE1f444BCAC64364e6BF2f6c0FE09d5614B77</code>
+        <button type="button" class="btn" id="copy">Copy</button>
+      </div>
+      <div class="actions" style="margin-top:14px;">
+        <a class="btn primary" href="https://dexscreener.com/base/0x4f1dE1f444BCAC64364e6BF2f6c0FE09d5614B77" target="_blank" rel="noopener noreferrer">Chart on Dexscreener</a>
+        <a class="btn" href="https://basescan.org/address/0x4f1dE1f444BCAC64364e6BF2f6c0FE09d5614B77" target="_blank" rel="noopener noreferrer">Basescan</a>
+      </div>
+    </div>
+
+    <h2>Community</h2>
+    <div class="grid">
+      <a class="card chaos" href="https://x.com/ChaosAgent3837" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">
+        <div class="label">Community bot</div>
+        <div class="value">Chaos Agent</div>
+        <p class="muted" style="margin-top:6px;">@ChaosAgent3837 on X</p>
+      </a>
+      <a class="card" href="/#play" style="text-decoration:none;">
+        <div class="label">Games</div>
+        <div class="value">Game Hub</div>
+        <p class="muted" style="margin-top:6px;">Bean Wars, Nakamigo Man, Jeopardy, NakaNoggin</p>
+      </a>
+    </div>
+
+    <p class="muted" style="margin-top:36px;">Market data from Dexscreener. Nothing on this page is financial advice.</p>
+  </main>
+
+  <footer>Built by the Nakamigos community.</footer>
+
+  <script>
+    (function() {
+      var addr = document.getElementById('contract').textContent.trim();
+      var copyBtn = document.getElementById('copy');
+      copyBtn.addEventListener('click', function() {
+        if (!navigator.clipboard) return;
+        navigator.clipboard.writeText(addr).then(function() {
+          copyBtn.textContent = 'Copied!';
+          setTimeout(function() { copyBtn.textContent = 'Copy'; }, 1500);
+        });
+      });
+
+      function usd(n) {
+        if (n == null || isNaN(n)) return '--';
+        if (n >= 1e6) return '$' + (n / 1e6).toFixed(2) + 'M';
+        if (n >= 1e3) return '$' + (n / 1e3).toFixed(1) + 'K';
+        if (n >= 1) return '$' + n.toFixed(2);
+        if (n >= 0.01) return '$' + n.toFixed(4);
+        return '$' + Number(n).toPrecision(3);
+      }
+
+      function load() {
+        fetch('https://api.dexscreener.com/latest/dex/tokens/' + addr)
+          .then(function(r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+          .then(function(d) {
+            var pairs = (d.pairs || []).filter(function(p) { return p.priceUsd; });
+            if (!pairs.length) return;
+            pairs.sort(function(a, b) { return ((b.liquidity || {}).usd || 0) - ((a.liquidity || {}).usd || 0); });
+            var p = pairs[0];
+            var ch = (p.priceChange && p.priceChange.h24) || 0;
+            document.getElementById('m-price').textContent = usd(parseFloat(p.priceUsd));
+            var chEl = document.getElementById('m-change');
+            chEl.textContent = (ch >= 0 ? '+' : '') + Number(ch).toFixed(2) + '%';
+            chEl.className = 'value ' + (ch >= 0 ? 'up' : 'down');
+            document.getElementById('m-liq').textContent = usd(p.liquidity && p.liquidity.usd);
+            document.getElementById('m-fdv').textContent = usd(p.fdv);
+            document.getElementById('market').hidden = false;
+          })
+          .catch(function() {});
+      }
+      load();
+      setInterval(load, 60000);
+    })();
+  </script>
+</body>
+</html>

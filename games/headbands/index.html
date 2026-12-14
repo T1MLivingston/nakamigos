@@ -189,6 +189,26 @@ body {
 .word-item.correct-word { border-color: rgba(0,200,80,.3); color: #4ade80; }
 .word-item.skipped-word { border-color: rgba(220,40,40,.3); color: #f87171; }
 .word-item .icon { font-size: 20px; }
+
+/* ---- DESKTOP: bigger menus instead of a phone-width column ---- */
+@media (min-width: 900px) and (pointer: fine) {
+  #intro { gap: 26px; }
+  #intro .title { font-size: 76px; }
+  #intro .subtitle { font-size: 26px; max-width: 680px; }
+  #intro .hero-row { gap: 28px; }
+  #intro .hero-row img { width: 130px; height: 130px; }
+  .btn { font-size: 24px; padding: 18px 52px; }
+  #category-select { gap: 34px; }
+  #category-select h2 { font-size: 40px; }
+  .cat-grid { max-width: 640px; gap: 16px; }
+  .pill { font-size: 28px; padding: 20px 12px; }
+  #results h2 { font-size: 48px; }
+  #results .final-score { font-size: 72px; }
+  .word-list { max-width: 640px; gap: 8px; }
+  .word-item { font-size: 28px; padding: 12px 20px; }
+  .tilt-hint { font-size: 22px; color: rgba(255,255,255,.35); }
+  .touch-zone-label { font-size: 26px; }
+}
 </style>
 </head>
 <body>
@@ -552,6 +572,22 @@ document.addEventListener('DOMContentLoaded', () => {
         handleCorrect();
       }
     }, DOUBLE_TAP_MS + 10);
+  }
+
+  // Keyboard controls for playing on a laptop/desktop
+  document.addEventListener('keydown', (e) => {
+    if (!gameRunning) return;
+    if (e.key === 'ArrowRight' || e.key === 'ArrowUp' || e.key === ' ' || e.key === 'Enter') {
+      e.preventDefault();
+      handleCorrect();
+    } else if (e.key === 'ArrowLeft' || e.key === 'ArrowDown' || e.key === 'Backspace') {
+      e.preventDefault();
+      handleSkip();
+    }
+  });
+  if (window.matchMedia('(pointer: fine)').matches) {
+    const hint = document.querySelector('.tilt-hint');
+    if (hint) hint.innerHTML = 'Space / &rarr; = Correct &nbsp;|&nbsp; &larr; = Pass &nbsp;|&nbsp; or click a side';
   }
 
   zoneLeft.addEventListener('click', (e) => { e.preventDefault(); handleTap('left'); });

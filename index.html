@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Community Hub</title>
-  <meta name="description" content="Explore the Nakamigos community hub. Play Bean Wars, Nakamigo Man, learn about the MEEGSTR strategy token, read the whitepaper, and discover the lore.">
+  <title>Nakamigos Community Hub</title>
+  <meta name="description" content="Explore the Nakamigos community hub. Play Bean Wars, Nakamigo Man, Jeopardy and NakaNoggin, learn about the $MIGOSTR strategy token, and discover the lore.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Inter:wght@400;500;600;700&family=VT323&display=swap" rel="stylesheet">
@@ -764,6 +764,156 @@
     @media (max-width: 560px) {
       .naka-games-grid { grid-template-columns: 1fr; }
     }
+    .naka-coming-card--active {
+      opacity: 1;
+      border-style: solid;
+      border-color: rgba(0, 163, 255, 0.2);
+    }
+
+    /* ========================
+       ARTIST HIGHLIGHT
+    ======================== */
+    .naka-artist-highlight {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .naka-artist-highlight blockquote {
+      font-family: 'VT323', monospace;
+      font-size: 1.05rem;
+      color: #b8bce0;
+      border-left: 3px solid rgba(0, 163, 255, 0.3);
+      padding: 10px 16px;
+      background: rgba(0, 163, 255, 0.04);
+      border-radius: 0 8px 8px 0;
+      line-height: 1.5;
+    }
+
+    .naka-artist-highlight blockquote cite {
+      display: block;
+      font-size: 0.85rem;
+      color: #5c608e;
+      margin-top: 6px;
+      font-style: normal;
+    }
+
+    .naka-artist-stats {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    .naka-artist-stat {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 10px 16px;
+      background: rgba(0, 163, 255, 0.04);
+      border: 1px solid rgba(0, 163, 255, 0.08);
+      border-radius: 8px;
+    }
+
+    .naka-artist-stat-value {
+      font-family: 'Silkscreen', cursive;
+      font-size: 0.85rem;
+      color: #00A3FF;
+    }
+
+    .naka-artist-stat-label {
+      font-family: 'VT323', monospace;
+      font-size: 0.8rem;
+      color: #5c608e;
+      letter-spacing: 0.5px;
+    }
+
+    /* ========================
+       CHAOS AGENT CARD (hero)
+    ======================== */
+    .naka-chaos-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-top: 22px;
+      padding: 14px 16px;
+      max-width: 460px;
+      border-radius: 12px;
+      text-decoration: none;
+      background: linear-gradient(135deg, rgba(255, 60, 60, 0.10), rgba(175, 0, 219, 0.12));
+      border: 1px solid rgba(255, 70, 90, 0.35);
+      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+    }
+    .naka-chaos-card:hover {
+      transform: translateY(-2px);
+      border-color: #ff4b6a;
+      box-shadow: 0 6px 24px rgba(255, 75, 106, 0.25);
+    }
+    .naka-chaos-icon {
+      flex-shrink: 0;
+      width: 46px; height: 46px;
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Silkscreen', cursive;
+      font-size: 1.3rem;
+      color: #fff;
+      background: radial-gradient(circle at 35% 30%, #ff4b6a, #6b0f8a);
+      box-shadow: 0 0 18px rgba(255, 75, 106, 0.45);
+    }
+    .naka-chaos-text { display: flex; flex-direction: column; gap: 2px; }
+    .naka-chaos-kicker {
+      font-family: 'VT323', monospace;
+      font-size: 0.85rem;
+      color: #ff8aa0;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+    .naka-chaos-title { font-family: 'Silkscreen', cursive; font-size: 0.85rem; color: #fff; }
+    .naka-chaos-sub { font-size: 0.8rem; color: #9498c4; }
+    .naka-nav-links a.naka-nav-chaos { color: #ff8aa0; }
+    .naka-nav-links a.naka-nav-chaos:hover { color: #ff4b6a; }
+    /* ========================
+       TOKEN PRICE (hero)
+    ======================== */
+    .naka-hero-info-val--price { color: #FFD700; }
+    .naka-hero-info-val--price .up { color: #00ff88; }
+    .naka-hero-info-val--price .down { color: #ff4466; }
+    [hidden] { display: none !important; }
+    /* ========================
+       GAME CARD ACTIONS + HOW TO PLAY
+    ======================== */
+    .naka-game-card { cursor: default; }
+    .naka-game-poster-link { display: block; }
+    .naka-game-card .naka-game-actions { padding: 0 20px 20px; }
+    .naka-howto {
+      margin: auto;
+      width: min(520px, calc(100vw - 32px));
+      max-height: calc(100vh - 48px);
+      padding: 26px 26px 22px;
+      border-radius: 16px;
+      border: 1px solid rgba(0, 163, 255, 0.25);
+      background: linear-gradient(160deg, #0c0840 0%, #040230 100%);
+      color: #d0d4f0;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7);
+    }
+    .naka-howto::backdrop { background: rgba(2, 0, 30, 0.75); backdrop-filter: blur(4px); }
+    .naka-howto h3 {
+      font-family: 'Silkscreen', cursive;
+      font-size: 1.05rem;
+      color: #FFD700;
+      margin-bottom: 14px;
+    }
+    .naka-howto ul { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; }
+    .naka-howto li {
+      position: relative;
+      padding-left: 20px;
+      font-size: 0.9rem;
+      line-height: 1.5;
+      color: #b8bce0;
+    }
+    .naka-howto li::before { content: '\25B8'; position: absolute; left: 0; color: #00A3FF; }
+    .naka-howto li strong { color: #fff; }
+    .naka-howto-actions { display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap; }
     a:focus-visible,
     .naka-btn:focus-visible {
       outline: 2px solid #00A3FF;
@@ -784,28 +934,39 @@
   <!-- ========== STICKY NAV ========== -->
   <nav class="naka-nav" role="navigation" aria-label="Main navigation">
     <div class="naka-nav-inner">
-      <a href="/games/nakamigos/" class="naka-nav-brand">
+      <a href="/" class="naka-nav-brand">
         <img src="https://cdn.prod.website-files.com/64aa957da446d8dc44869f81/694e9a4fbdd7184b657c0f77_n_17763%20Small.jpeg" alt="Nakamigo" class="naka-nav-avatar">
         <span class="naka-nav-logo">NAKAMIGOS</span>
       </a>
       <ul class="naka-nav-links">
         <li><a href="#play">PLAY</a></li>
+        <li><a href="#token">TOKEN</a></li>
         <li><a href="#lore">LORE</a></li>
         <li><a href="#links">LINKS</a></li>
+        <li><a href="#art">ART</a></li>
+        <li><a href="https://x.com/ChaosAgent3837" target="_blank" rel="noopener noreferrer" class="naka-nav-chaos">CHAOS</a></li>
       </ul>
     </div>
   </nav>
-  <!-- ========== HERO (two-column: Community Hub left, MEEGSTR right) ========== -->
+  <!-- ========== HERO (two-column: Community Hub left, $MIGOSTR right) ========== -->
   <header class="naka-hero">
     <div class="naka-hero-left">
       <h1>Community Hub</h1>
-      <p>The Nakamigos community, the games being built, the MEEGSTR strategy token, the whitepaper, and the lore that ties it all together.</p>
+      <p>The Nakamigos community, the games being built, the $MIGOSTR strategy token, and the lore that ties it all together.</p>
+      <a href="https://x.com/ChaosAgent3837" target="_blank" rel="noopener noreferrer" class="naka-chaos-card">
+        <span class="naka-chaos-icon" aria-hidden="true">&#9889;</span>
+        <span class="naka-chaos-text">
+          <span class="naka-chaos-kicker">New &middot; Community bot</span>
+          <span class="naka-chaos-title">Chaos Agent</span>
+          <span class="naka-chaos-sub">Now live on X. Follow @ChaosAgent3837</span>
+        </span>
+      </a>
     </div>
     <div class="naka-hero-right" id="token">
       <div class="naka-hero-top-row">
         <img src="https://cdn.prod.website-files.com/64aa957da446d8dc44869f81/694e9a4fbdd7184b657c0f77_n_17763%20Small.jpeg" alt="White Shag Nakamigo" class="naka-hero-token-img">
         <div class="naka-hero-token-info">
-          <div class="naka-hero-token-title">MEEGSTR</div>
+          <div class="naka-hero-token-title">$MIGOSTR</div>
           <div class="naka-hero-token-subtitle">Strategy Token</div>
           <div class="naka-hero-info-details">
             <div class="naka-hero-info-row">
@@ -815,6 +976,10 @@
             <div class="naka-hero-info-row">
               <span class="naka-hero-info-key">Contract</span>
               <span class="naka-hero-info-val"><a href="https://basescan.org/address/0x4f1dE1f444BCAC64364e6BF2f6c0FE09d5614B77" target="_blank" rel="noopener noreferrer">0x4f1dE1...14B77</a></span>
+            </div>
+            <div class="naka-hero-info-row" id="naka-migostr-price-row" hidden>
+              <span class="naka-hero-info-key">Price</span>
+              <span class="naka-hero-info-val naka-hero-info-val--price" id="naka-migostr-price">--</span>
             </div>
             <div class="naka-hero-info-row">
               <span class="naka-hero-info-key">Staking</span>
@@ -826,57 +991,15 @@
       <div class="naka-hero-info-actions">
         <a href="https://basescan.org/address/0x4f1dE1f444BCAC64364e6BF2f6c0FE09d5614B77" target="_blank" rel="noopener noreferrer" class="naka-btn naka-btn--ghost naka-btn--small">Basescan</a>
         <a href="https://dexscreener.com/base/0x4f1dE1f444BCAC64364e6BF2f6c0FE09d5614B77" target="_blank" rel="noopener noreferrer" class="naka-btn naka-btn--ghost naka-btn--small">Dexscreener</a>
-        <a href="https://nakamigo.ai/wp" target="_blank" rel="noopener noreferrer" class="naka-btn naka-btn--primary naka-btn--small">Whitepaper</a>
+        <a href="/migostrategy/" class="naka-btn naka-btn--primary naka-btn--small">MigoStrategy</a>
       </div>
     </div>
   </header>
-  <!-- ========== CRYPTO TICKER (below hero) ========== -->
-  <div class="naka-ticker" id="naka-ticker" aria-label="Crypto price ticker">
+  <!-- ========== CRYPTO TICKER (below hero; filled by the price script, hidden if no prices load) ========== -->
+  <div class="naka-ticker" id="naka-ticker" aria-label="Live crypto prices" hidden>
     <div class="naka-ticker-track">
-      <div class="naka-ticker-set" id="naka-ticker-set-1">
-        <span class="naka-ticker-item" data-coin="bitcoin"><span class="naka-ticker-coin-symbol">&#8383;</span> <span class="naka-ticker-name">BTC</span> <span class="naka-ticker-price">--</span> <span class="naka-ticker-change">--</span></span>
-        <span class="naka-ticker-sep">|</span>
-        <span class="naka-ticker-item" data-coin="ethereum"><span class="naka-ticker-coin-symbol">&Xi;</span> <span class="naka-ticker-name">ETH</span> <span class="naka-ticker-price">--</span> <span class="naka-ticker-change">--</span></span>
-        <span class="naka-ticker-sep">|</span>
-        <span class="naka-ticker-item" data-coin="ripple"><span class="naka-ticker-coin-symbol">XRP</span> <span class="naka-ticker-name">XRP</span> <span class="naka-ticker-price">--</span> <span class="naka-ticker-change">--</span></span>
-        <span class="naka-ticker-sep">|</span>
-        <span class="naka-ticker-item" data-coin="solana"><span class="naka-ticker-coin-symbol">&#9678;</span> <span class="naka-ticker-name">SOL</span> <span class="naka-ticker-price">--</span> <span class="naka-ticker-change">--</span></span>
-        <span class="naka-ticker-sep">|</span>
-        <span class="naka-ticker-item" data-coin="dogecoin"><span class="naka-ticker-coin-symbol">&ETH;</span> <span class="naka-ticker-name">DOGE</span> <span class="naka-ticker-price">--</span> <span class="naka-ticker-change">--</span></span>
-        <span class="naka-ticker-sep">|</span>
-        <span class="naka-ticker-item" data-coin="bitcoin"><span class="naka-ticker-coin-symbol">&#8383;</span> <span class="naka-ticker-name">BTC</span> <span class="naka-ticker-price">--</span> <span class="naka-ticker-change">--</span></span>
-        <span class="naka-ticker-sep">|</span>
-        <span class="naka-ticker-item" data-coin="ethereum"><span class="naka-ticker-coin-symbol">&Xi;</span> <span class="naka-ticker-name">ETH</span> <span class="naka-ticker-price">--</span> <span class="naka-ticker-change">--</span></span>
-        <span class="naka-ticker-sep">|</span>
-        <span class="naka-ticker-item" data-coin="ripple"><span class="naka-ticker-coin-symbol">XRP</span> <span class="naka-ticker-name">XRP</span> <span class="naka-ticker-price">--</span> <span class="naka-ticker-change">--</span></span>
-        <span class="naka-ticker-sep">|</span>
-        <span class="naka-ticker-item" data-coin="solana"><span class="naka-ticker-coin-symbol">&#9678;</span> <span class="naka-ticker-name">SOL</span> <span class="naka-ticker-price">--</span> <span class="naka-ticker-change">--</span></span>
-        <span class="naka-ticker-sep">|</span>
-        <span class="naka-ticker-item" data-coin="dogecoin"><span class="naka-ticker-coin-symbol">&ETH;</span> <span class="naka-ticker-name">DOGE</span> <span class="naka-ticker-price">--</span> <span class="naka-ticker-change">--</span></span>
-        <span class="naka-ticker-sep">|</span>
-      </div>
-      <div class="naka-ticker-set" id="naka-ticker-set-2" aria-hidden="true">
-        <span class="naka-ticker-item" data-coin="bitcoin"><span class="naka-ticker-coin-symbol">&#8383;</span> <span class="naka-ticker-name">BTC</span> <span class="naka-ticker-price">--</span> <span class="naka-ticker-change">--</span></span>
-        <span class="naka-ticker-sep">|</span>
-        <span class="naka-ticker-item" data-coin="ethereum"><span class="naka-ticker-coin-symbol">&Xi;</span> <span class="naka-ticker-name">ETH</span> <span class="naka-ticker-price">--</span> <span class="naka-ticker-change">--</span></span>
-        <span class="naka-ticker-sep">|</span>
-        <span class="naka-ticker-item" data-coin="ripple"><span class="naka-ticker-coin-symbol">XRP</span> <span class="naka-ticker-name">XRP</span> <span class="naka-ticker-price">--</span> <span class="naka-ticker-change">--</span></span>
-        <span class="naka-ticker-sep">|</span>
-        <span class="naka-ticker-item" data-coin="solana"><span class="naka-ticker-coin-symbol">&#9678;</span> <span class="naka-ticker-name">SOL</span> <span class="naka-ticker-price">--</span> <span class="naka-ticker-change">--</span></span>
-        <span class="naka-ticker-sep">|</span>
-        <span class="naka-ticker-item" data-coin="dogecoin"><span class="naka-ticker-coin-symbol">&ETH;</span> <span class="naka-ticker-name">DOGE</span> <span class="naka-ticker-price">--</span> <span class="naka-ticker-change">--</span></span>
-        <span class="naka-ticker-sep">|</span>
-        <span class="naka-ticker-item" data-coin="bitcoin"><span class="naka-ticker-coin-symbol">&#8383;</span> <span class="naka-ticker-name">BTC</span> <span class="naka-ticker-price">--</span> <span class="naka-ticker-change">--</span></span>
-        <span class="naka-ticker-sep">|</span>
-        <span class="naka-ticker-item" data-coin="ethereum"><span class="naka-ticker-coin-symbol">&Xi;</span> <span class="naka-ticker-name">ETH</span> <span class="naka-ticker-price">--</span> <span class="naka-ticker-change">--</span></span>
-        <span class="naka-ticker-sep">|</span>
-        <span class="naka-ticker-item" data-coin="ripple"><span class="naka-ticker-coin-symbol">XRP</span> <span class="naka-ticker-name">XRP</span> <span class="naka-ticker-price">--</span> <span class="naka-ticker-change">--</span></span>
-        <span class="naka-ticker-sep">|</span>
-        <span class="naka-ticker-item" data-coin="solana"><span class="naka-ticker-coin-symbol">&#9678;</span> <span class="naka-ticker-name">SOL</span> <span class="naka-ticker-price">--</span> <span class="naka-ticker-change">--</span></span>
-        <span class="naka-ticker-sep">|</span>
-        <span class="naka-ticker-item" data-coin="dogecoin"><span class="naka-ticker-coin-symbol">&ETH;</span> <span class="naka-ticker-name">DOGE</span> <span class="naka-ticker-price">--</span> <span class="naka-ticker-change">--</span></span>
-        <span class="naka-ticker-sep">|</span>
-      </div>
+      <div class="naka-ticker-set" id="naka-ticker-set-1"></div>
+      <div class="naka-ticker-set" id="naka-ticker-set-2" aria-hidden="true"></div>
     </div>
   </div>
   <hr class="naka-divider">
@@ -885,56 +1008,117 @@
     <h2 class="naka-heading">Game Hub</h2>
     <p class="naka-subheading">Community-built games. Pick one and play.</p>
     <div class="naka-games-grid">
-      <!-- Bean Wars (Featured) -->
-      <a href="https://t1mlivingston.github.io/bean-wars/" target="_blank" rel="noopener noreferrer" class="naka-game-card">
-        <img
-          src="https://cdn.prod.website-files.com/64aa957da446d8dc44869f81/69bceb92f8bdca06fea24176_cloaksvmigos.png"
-          alt="Bean Wars - Cloaks vs Migos"
-          class="naka-game-poster"
-        >
+      <article class="naka-game-card">
+        <a href="https://t1mlivingston.github.io/bean-wars/" target="_blank" rel="noopener noreferrer" class="naka-game-poster-link" aria-label="Play Bean Wars">
+          <img src="https://cdn.prod.website-files.com/64aa957da446d8dc44869f81/69bceb92f8bdca06fea24176_cloaksvmigos.png" alt="Bean Wars - Cloaks vs Migos" class="naka-game-poster">
+        </a>
         <div class="naka-game-body">
           <h3>Bean Wars</h3>
           <p>Cloaks vs Migos battle arena. Choose a side and survive.</p>
         </div>
-      </a>
-      <!-- Nakamigo Man -->
-      <a href="/games/nakamigoman" class="naka-game-card">
-        <img
-          src="https://cdn.prod.website-files.com/64aa957da446d8dc44869f81/69ba059a22abeed4bafff2ca_7bc54a1b-2a98-4659-a334-15957ae075ad.png"
-          alt="Nakamigo Man"
-          class="naka-game-poster"
-        >
+        <div class="naka-game-actions">
+          <a href="https://t1mlivingston.github.io/bean-wars/" target="_blank" rel="noopener noreferrer" class="naka-btn naka-btn--primary naka-btn--small">Play</a>
+          <button type="button" class="naka-btn naka-btn--ghost naka-btn--small" data-howto="beanwars">How to Play</button>
+        </div>
+      </article>
+      <article class="naka-game-card">
+        <a href="/games/nakamigoman/" class="naka-game-poster-link" aria-label="Play Nakamigo Man">
+          <img src="https://cdn.prod.website-files.com/64aa957da446d8dc44869f81/69ba059a22abeed4bafff2ca_7bc54a1b-2a98-4659-a334-15957ae075ad.png" alt="Nakamigo Man" class="naka-game-poster">
+        </a>
         <div class="naka-game-body">
           <h3>Nakamigo Man</h3>
-          <p>Retro arcade runner. Collect tokens and chase the high score.</p>
+          <p>Retro arcade maze. Collect tokens, dodge the Cloaks, and chase the high score.</p>
         </div>
-      </a>
-      <!-- Nakamigos Jeopardy -->
-      <a href="/games/jeopardy" class="naka-game-card">
-        <img
-          src="https://cdn.prod.website-files.com/64aa957da446d8dc44869f81/69bcef289902cca8e4d66868_7c36fec0-d6e3-4f37-b666-5554b126889e.png"
-          alt="Nakamigos Jeopardy"
-          class="naka-game-poster"
-        >
+        <div class="naka-game-actions">
+          <a href="/games/nakamigoman/" class="naka-btn naka-btn--primary naka-btn--small">Play</a>
+          <button type="button" class="naka-btn naka-btn--ghost naka-btn--small" data-howto="nakamigoman">How to Play</button>
+        </div>
+      </article>
+      <article class="naka-game-card">
+        <a href="/games/jeopardy/" class="naka-game-poster-link" aria-label="Play Nakamigos Jeopardy">
+          <img src="https://cdn.prod.website-files.com/64aa957da446d8dc44869f81/69bcef289902cca8e4d66868_7c36fec0-d6e3-4f37-b666-5554b126889e.png" alt="Nakamigos Jeopardy" class="naka-game-poster">
+        </a>
         <div class="naka-game-body">
           <h3>Nakamigos Jeopardy</h3>
           <p>Trivia game. Test your crypto and Nakamigos knowledge.</p>
         </div>
-      </a>
-      <!-- NakaNoggin -->
-      <a href="/games/headbands" class="naka-game-card">
-        <img
-          src="https://cdn.prod.website-files.com/64aa957da446d8dc44869f81/69bf3f5fa9c635ee261e6fee_noggin.png"
-          alt="NakaNoggin"
-          class="naka-game-poster"
-        >
+        <div class="naka-game-actions">
+          <a href="/games/jeopardy/" class="naka-btn naka-btn--primary naka-btn--small">Play</a>
+          <button type="button" class="naka-btn naka-btn--ghost naka-btn--small" data-howto="jeopardy">How to Play</button>
+        </div>
+      </article>
+      <article class="naka-game-card">
+        <a href="/games/headbands/" class="naka-game-poster-link" aria-label="Play NakaNoggin">
+          <img src="https://cdn.prod.website-files.com/64aa957da446d8dc44869f81/69bf3f5fa9c635ee261e6fee_noggin.png" alt="NakaNoggin" class="naka-game-poster">
+        </a>
         <div class="naka-game-body">
           <h3>NakaNoggin</h3>
           <p>Guess the Web3 term from your friends' clues. Party game.</p>
         </div>
-      </a>
+        <div class="naka-game-actions">
+          <a href="/games/headbands/" class="naka-btn naka-btn--primary naka-btn--small">Play</a>
+          <button type="button" class="naka-btn naka-btn--ghost naka-btn--small" data-howto="nakanoggin">How to Play</button>
+        </div>
+      </article>
     </div>
   </section>
+  <!-- ========== HOW TO PLAY DIALOGS ========== -->
+  <dialog class="naka-howto" id="howto-beanwars" aria-labelledby="howto-beanwars-title">
+    <h3 id="howto-beanwars-title">How to Play: Bean Wars</h3>
+    <ul>
+      <li><strong>Pick a side:</strong> play as the Cloaks (free horizontal movement) or the Migos, then choose your character.</li>
+      <li><strong>Move:</strong> arrow keys or WASD on desktop, drag the joystick on mobile. You auto-fire while moving; Space also fires.</li>
+      <li><strong>Special ability:</strong> press E, double-tap the joystick, or tap the Blackbird logo. You can bank up to 3 specials.</li>
+      <li><strong>Collect:</strong> beans are worth 500 points, hearts give extra lives.</li>
+      <li><strong>Prizes:</strong> add your email or ETH wallet before playing to be eligible for the weekly prize leaderboard.</li>
+    </ul>
+    <div class="naka-howto-actions">
+      <button type="button" class="naka-btn naka-btn--ghost naka-btn--small" data-howto-close>Close</button>
+      <a href="https://t1mlivingston.github.io/bean-wars/" target="_blank" rel="noopener noreferrer" class="naka-btn naka-btn--primary naka-btn--small">Play Bean Wars</a>
+    </div>
+  </dialog>
+  <dialog class="naka-howto" id="howto-nakamigoman" aria-labelledby="howto-nakamigoman-title">
+    <h3 id="howto-nakamigoman-title">How to Play: Nakamigo Man</h3>
+    <ul>
+      <li><strong>Move:</strong> arrow keys or WASD on desktop, the on-screen joystick on mobile. Press P or Esc to pause.</li>
+      <li><strong>Dots:</strong> each dot cycles through 5 color tiers, and higher tiers are worth more points. Collect all 5 colors at every dot to win.</li>
+      <li><strong>Bitcoin coins</strong> turn the tables: grab one and chase the Cloaks for bonus points.</li>
+      <li><strong>Breakfast power-ups</strong> give bonus points or a 1-UP.</li>
+      <li>Use the portals on the edges to escape, and post your score to the leaderboard.</li>
+    </ul>
+    <div class="naka-howto-actions">
+      <button type="button" class="naka-btn naka-btn--ghost naka-btn--small" data-howto-close>Close</button>
+      <a href="/games/nakamigoman/" class="naka-btn naka-btn--primary naka-btn--small">Play Nakamigo Man</a>
+    </div>
+  </dialog>
+  <dialog class="naka-howto" id="howto-jeopardy" aria-labelledby="howto-jeopardy-title">
+    <h3 id="howto-jeopardy-title">How to Play: Nakamigos Jeopardy</h3>
+    <ul>
+      <li>Pick any clue from the board: six categories, $200 to $1,000.</li>
+      <li>Type your answer before the timer runs out. You can phrase it Jeopardy style ("What is HiFo Labs?") or just type the answer.</li>
+      <li>Right answers add the clue value to your score, and wrong answers or timeouts subtract it.</li>
+      <li>One clue hides a <strong>Daily Double</strong>: wager as much as you dare.</li>
+      <li>Clear the board to see your final score.</li>
+    </ul>
+    <div class="naka-howto-actions">
+      <button type="button" class="naka-btn naka-btn--ghost naka-btn--small" data-howto-close>Close</button>
+      <a href="/games/jeopardy/" class="naka-btn naka-btn--primary naka-btn--small">Play Nakamigos Jeopardy</a>
+    </div>
+  </dialog>
+  <dialog class="naka-howto" id="howto-nakanoggin" aria-labelledby="howto-nakanoggin-title">
+    <h3 id="howto-nakanoggin-title">How to Play: NakaNoggin</h3>
+    <ul>
+      <li>Best with friends, on a phone. Pick a category (NFTs, DeFi, Slang, Blockchain, People, or All) and tap Start.</li>
+      <li>Hold the phone on your forehead, screen facing your friends. They give clues without saying the word.</li>
+      <li><strong>Tilt forward</strong> when you get it right, <strong>tilt back</strong> to pass.</li>
+      <li>No tilt sensor? Tap the right side for correct and the left side to pass, or double-tap to skip.</li>
+      <li>Get as many as you can before the clock runs out.</li>
+    </ul>
+    <div class="naka-howto-actions">
+      <button type="button" class="naka-btn naka-btn--ghost naka-btn--small" data-howto-close>Close</button>
+      <a href="/games/headbands/" class="naka-btn naka-btn--primary naka-btn--small">Play NakaNoggin</a>
+    </div>
+  </dialog>
   <hr class="naka-divider">
   <!-- ========== LORE (Gator on left) ========== -->
   <section id="lore" class="naka-section">
@@ -975,17 +1159,11 @@
               <a href="https://nakamigos.io" target="_blank" rel="noopener noreferrer" class="naka-link-item">
                 Nakamigos <span class="naka-link-label">nakamigos.io</span>
               </a>
-              <a href="https://nakamigos-cloaks.io/" target="_blank" rel="noopener noreferrer" class="naka-link-item">
-                Nakamigos Cloaks <span class="naka-link-label">nakamigos-cloaks.io</span>
-              </a>
               <a href="https://hifolabs.com" target="_blank" rel="noopener noreferrer" class="naka-link-item">
                 HiFo Labs <span class="naka-link-label">hifolabs.com</span>
               </a>
               <a href="https://x.com/Nakamigos" target="_blank" rel="noopener noreferrer" class="naka-link-item">
                 X / Twitter <span class="naka-link-label">@Nakamigos</span>
-              </a>
-              <a href="https://mirror.xyz/nakamigos.eth" target="_blank" rel="noopener noreferrer" class="naka-link-item">
-                Mirror Blog <span class="naka-link-label">mirror.xyz</span>
               </a>
               <a href="https://opensea.io/collection/nakamigos" target="_blank" rel="noopener noreferrer" class="naka-link-item">
                 OpenSea <span class="naka-link-label">collection</span>
@@ -995,11 +1173,14 @@
           <div class="naka-links-col">
             <h3>Community</h3>
             <div class="naka-links-list">
-              <a href="https://t1mlivingston.github.io/bean-wars/" target="_blank" rel="noopener noreferrer" class="naka-link-item">
-                Cloaks vs Migos <span class="naka-link-label">bean wars</span>
+              <a href="https://x.com/ChaosAgent3837" target="_blank" rel="noopener noreferrer" class="naka-link-item">
+                Chaos Agent <span class="naka-link-label">@ChaosAgent3837</span>
+              </a>
+              <a href="/migostrategy/" class="naka-link-item">
+                MigoStrategy <span class="naka-link-label">$MIGOSTR</span>
               </a>
               <a href="https://basescan.org/address/0x4f1dE1f444BCAC64364e6BF2f6c0FE09d5614B77" target="_blank" rel="noopener noreferrer" class="naka-link-item">
-                MEEGSTR Token <span class="naka-link-label">basescan</span>
+                $MIGOSTR Token <span class="naka-link-label">basescan</span>
               </a>
               <a href="https://dexscreener.com/base/0x4f1dE1f444BCAC64364e6BF2f6c0FE09d5614B77" target="_blank" rel="noopener noreferrer" class="naka-link-item">
                 Token Chart <span class="naka-link-label">dexscreener</span>
@@ -1007,11 +1188,11 @@
               <a href="https://etherscan.io/token/0xd774557b647330c91bf44cfeab205095f7e6c367" target="_blank" rel="noopener noreferrer" class="naka-link-item">
                 NKMGS NFT Contract <span class="naka-link-label">etherscan</span>
               </a>
-              <a href="https://www.beeple-crap.com" target="_blank" rel="noopener noreferrer" class="naka-link-item">
-                Beeple Artwork <span class="naka-link-label">beeple-crap.com</span>
+              <a href="https://x.com/search?q=from%3Abeeple%20nakamigos&amp;f=media" target="_blank" rel="noopener noreferrer" class="naka-link-item">
+                Beeple &times; Nakamigos <span class="naka-link-label">his Nakamigos posts</span>
               </a>
-              <a href="https://x.com/beeple" target="_blank" rel="noopener noreferrer" class="naka-link-item">
-                Beeple <span class="naka-link-label">@beeple</span>
+              <a href="https://t1mlivingston.github.io/bean-wars/" target="_blank" rel="noopener noreferrer" class="naka-link-item">
+                Cloaks vs Migos <span class="naka-link-label">bean wars</span>
               </a>
             </div>
           </div>
@@ -1020,8 +1201,8 @@
     </div>
   </section>
   <hr class="naka-divider">
-  <!-- ========== COLLABS (Snowman on left) -- below Links ========== -->
-  <section class="naka-section">
+  <!-- ========== ART (Snowman on left) -- below Links ========== -->
+  <section id="art" class="naka-section">
     <div class="naka-section-with-char">
       <img
         src="https://cdn.prod.website-files.com/64aa957da446d8dc44869f81/694e9a4faee3726ca69abf46_N_19130%20Small.jpeg"
@@ -1032,7 +1213,8 @@
         <h2 class="naka-heading">Art</h2>
         <p class="naka-subheading">The artists and creative work behind Nakamigos.</p>
         <div class="naka-coming-grid">
-          <article class="naka-coming-card">
+          <!-- Mills Card -->
+          <article class="naka-coming-card naka-coming-card--active">
             <img
               src="https://cdn.prod.website-files.com/64aa957da446d8dc44869f81/699e7fbb698fe26c8318b86e_Screenshot%202026-02-24%20at%2011.50.58%E2%80%AFPM.png"
               alt="Mills - Artist of Nakamigos"
@@ -1040,14 +1222,59 @@
             >
             <div class="naka-coming-card-body">
               <h3>Mills</h3>
-              <p>Artist of Nakamigos. <a href="https://x.com/MillsxArt" target="_blank" rel="noopener noreferrer">@MillsxArt</a></p>
+              <p><strong style="color: #00A3FF;">Michael Mills</strong> is an OG crypto artist and one of the first 20 artists on SuperRare. He created the 20,000 Nakamigos pixel characters, each a 24x24 pixel identity with a style that nods to CryptoPunks while standing entirely on its own. The collection spans humans, animals, robots, zombies, and dozens of trait combinations that became iconic in the NFT space.</p>
+              <p>Mills' pixel art is the visual backbone of the entire HiFo Labs ecosystem: Nakamigos, CLOAKS (20,000 characters with worldwide gaming rights), Crypto Trading Cards, and Hal Froggy Bobbleheads. His identity was kept anonymous for months as part of HiFo Labs' deliberately mysterious branding before he eventually revealed himself publicly.</p>
+              <p>His broader body of work, described as "Explorations in Digital," spans well beyond pixel art. Every 24 pixels tell a story.</p>
+              <div style="margin-top: 12px; display: flex; gap: 8px; flex-wrap: wrap;">
+                <a href="https://x.com/MillsxArt" target="_blank" rel="noopener noreferrer" class="naka-btn naka-btn--ghost naka-btn--small">@MillsxArt on X</a>
+                <a href="https://superrare.com/mills" target="_blank" rel="noopener noreferrer" class="naka-btn naka-btn--ghost naka-btn--small">SuperRare</a>
+              </div>
             </div>
           </article>
-          <article class="naka-coming-card">
+
+          <!-- Beeple Card -->
+          <article class="naka-coming-card naka-coming-card--active">
             <div class="naka-coming-card-body">
               <h3>Beeple</h3>
-              <p>Beeple teased "Chapter 2" for Nakamigos. The community watches and waits. <a href="https://x.com/beeple" target="_blank" rel="noopener noreferrer">@beeple</a></p>
-              <span class="naka-coming-badge">Coming Soon</span>
+              <div class="naka-artist-highlight">
+                <p><strong style="color: #00A3FF;">Mike Winkelmann</strong>, known as Beeple, is the digital artist who shattered records when his <em>Everydays: The First 5000 Days</em> sold for $69.3 million at Christie's on March 12, 2021, purchased by MetaKovan for 42,329 ETH. It was the first purely NFT-based artwork sold at a major auction house, making him one of the three most valuable living artists alongside David Hockney and Jeff Koons. He's created one new digital artwork from scratch every single day since May 1, 2007.</p>
+
+                <p>His connection to Nakamigos started when he promised to create <strong style="color: #EB00FF;">"Chapter 2"</strong> for the project if the community hit a 1 ETH floor price, and he created an Everyday piece called "Pray" in honor of the collection. In August 2025, at a Beeple Studios event, he pulled off the infamous <strong style="color: #EB00FF;">"CryptoPunks Prequel" prank</strong>, presenting a fake AI-generated interview claiming Nakamigos was secretly a Larva Labs project that predated CryptoPunks. The floor price surged ~140% and trading volume spiked +3,800% within hours before the reveal. He also built <em>HUMAN ONE</em>, a 7-foot hybrid physical/digital sculpture that sold for $28.9 million at Christie's.</p>
+
+                <blockquote>
+                  "I believe we are witnessing the beginning of the next chapter in art history, digital art."
+                  <cite>-- Beeple</cite>
+                </blockquote>
+
+                <blockquote>
+                  "NFTs have been hated for so much longer than they were loved."
+                  <cite>-- Beeple, Royal Academy of Arts (2024)</cite>
+                </blockquote>
+
+                <div class="naka-artist-stats">
+                  <div class="naka-artist-stat">
+                    <span class="naka-artist-stat-value">$69.3M</span>
+                    <span class="naka-artist-stat-label">Everydays Sale</span>
+                  </div>
+                  <div class="naka-artist-stat">
+                    <span class="naka-artist-stat-value">$28.9M</span>
+                    <span class="naka-artist-stat-label">HUMAN ONE</span>
+                  </div>
+                  <div class="naka-artist-stat">
+                    <span class="naka-artist-stat-value">18+ Years</span>
+                    <span class="naka-artist-stat-label">Daily Streak</span>
+                  </div>
+                  <div class="naka-artist-stat">
+                    <span class="naka-artist-stat-value">+3,800%</span>
+                    <span class="naka-artist-stat-label">Nakamigos Spike</span>
+                  </div>
+                </div>
+
+                <div style="margin-top: 12px; display: flex; gap: 8px; flex-wrap: wrap;">
+                  <a href="https://x.com/beeple" target="_blank" rel="noopener noreferrer" class="naka-btn naka-btn--ghost naka-btn--small">@beeple on X</a>
+                  <a href="https://x.com/search?q=from%3Abeeple%20nakamigos&amp;f=media" target="_blank" rel="noopener noreferrer" class="naka-btn naka-btn--ghost naka-btn--small">Beeple &times; Nakamigos</a>
+                </div>
+              </div>
             </div>
           </article>
         </div>
@@ -1064,43 +1291,143 @@
   <footer class="naka-footer">
     <p>Community Hub</p>
   </footer>
-  <!-- ========== LIVE PRICE TICKER SCRIPT ========== -->
+  <!-- ========== LIVE PRICES + HOW TO PLAY ========== -->
   <script>
     (function() {
-      var API_URL = 'https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,ripple,solana,dogecoin&vs_currencies=usd&include_24hr_change=true';
+      var MIGOSTR = '0x4f1dE1f444BCAC64364e6BF2f6c0FE09d5614B77';
+      var COINS = [
+        { id: 'migostr',  sym: '$MIGOSTR', icon: '◆' },
+        { id: 'bitcoin',  sym: 'BTC',  icon: '₿' },
+        { id: 'ethereum', sym: 'ETH',  icon: 'Ξ' },
+        { id: 'solana',   sym: 'SOL',  icon: '◎' },
+        { id: 'ripple',   sym: 'XRP',  icon: 'X' },
+        { id: 'dogecoin', sym: 'DOGE', icon: 'Ð' }
+      ];
+      var prices = {};
+
+      function timeout(ms) {
+        var c = new AbortController();
+        setTimeout(function() { c.abort(); }, ms);
+        return c.signal;
+      }
+      function getJSON(url) {
+        return fetch(url, { signal: timeout(8000) }).then(function(r) {
+          if (!r.ok) throw new Error('HTTP ' + r.status);
+          return r.json();
+        });
+      }
+
+      // Major coins: CoinGecko first; CryptoCompare if CoinGecko rate-limits or fails.
+      function fetchMajors() {
+        return getJSON('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,ripple,solana,dogecoin&vs_currencies=usd&include_24hr_change=true')
+          .then(function(d) {
+            var out = {};
+            Object.keys(d).forEach(function(id) {
+              if (d[id] && typeof d[id].usd === 'number') out[id] = { price: d[id].usd, change: d[id].usd_24h_change || 0 };
+            });
+            if (!out.bitcoin) throw new Error('empty');
+            return out;
+          })
+          .catch(function() {
+            var map = { BTC: 'bitcoin', ETH: 'ethereum', XRP: 'ripple', SOL: 'solana', DOGE: 'dogecoin' };
+            return getJSON('https://min-api.cryptocompare.com/data/pricemultifull?fsyms=BTC,ETH,XRP,SOL,DOGE&tsyms=USD')
+              .then(function(d) {
+                var out = {};
+                Object.keys(map).forEach(function(k) {
+                  var r = d.RAW && d.RAW[k] && d.RAW[k].USD;
+                  if (r) out[map[k]] = { price: r.PRICE, change: r.CHANGEPCT24HOUR || 0 };
+                });
+                return out;
+              });
+          })
+          .catch(function() { return {}; });
+      }
+
+      // $MIGOSTR from DexScreener (most liquid pool).
+      function fetchMigostr() {
+        return getJSON('https://api.dexscreener.com/latest/dex/tokens/' + MIGOSTR)
+          .then(function(d) {
+            var pairs = (d.pairs || []).filter(function(p) { return p.priceUsd; });
+            if (!pairs.length) return {};
+            pairs.sort(function(a, b) { return ((b.liquidity || {}).usd || 0) - ((a.liquidity || {}).usd || 0); });
+            var p = pairs[0];
+            return { migostr: { price: parseFloat(p.priceUsd), change: (p.priceChange && p.priceChange.h24) || 0 } };
+          })
+          .catch(function() { return {}; });
+      }
+
       function formatPrice(price) {
         if (price >= 1000) return '$' + price.toLocaleString('en-US', { maximumFractionDigits: 0 });
         if (price >= 1) return '$' + price.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-        return '$' + price.toLocaleString('en-US', { minimumFractionDigits: 4, maximumFractionDigits: 4 });
+        if (price >= 0.01) return '$' + price.toFixed(4);
+        return '$' + price.toPrecision(3);
       }
       function formatChange(change) {
-        var sign = change >= 0 ? '+' : '';
-        return sign + change.toFixed(2) + '%';
+        return (change >= 0 ? '+' : '') + Number(change).toFixed(2) + '%';
       }
-      function updateTicker(data) {
-        var items = document.querySelectorAll('.naka-ticker-item');
-        items.forEach(function(item) {
-          var coin = item.getAttribute('data-coin');
-          if (data[coin]) {
-            var priceEl = item.querySelector('.naka-ticker-price');
-            var changeEl = item.querySelector('.naka-ticker-change');
-            if (priceEl) priceEl.textContent = formatPrice(data[coin].usd);
-            if (changeEl) {
-              var change = data[coin].usd_24h_change || 0;
-              changeEl.textContent = formatChange(change);
-              changeEl.className = 'naka-ticker-change ' + (change >= 0 ? 'naka-ticker-change--up' : 'naka-ticker-change--down');
-            }
+      function el(tag, cls, text) {
+        var e = document.createElement(tag);
+        if (cls) e.className = cls;
+        if (text != null) e.textContent = text;
+        return e;
+      }
+
+      function render() {
+        var live = COINS.filter(function(c) { return prices[c.id]; });
+        var ticker = document.getElementById('naka-ticker');
+        if (!live.length) return; // keep the strip hidden rather than show stale dashes
+        ['naka-ticker-set-1', 'naka-ticker-set-2'].forEach(function(id) {
+          var set = document.getElementById(id);
+          set.textContent = '';
+          for (var rep = 0; rep < 2; rep++) {
+            live.forEach(function(c) {
+              var p = prices[c.id];
+              var item = el('span', 'naka-ticker-item');
+              item.appendChild(el('span', 'naka-ticker-coin-symbol', c.icon));
+              item.appendChild(document.createTextNode(' '));
+              item.appendChild(el('span', 'naka-ticker-name', c.sym));
+              item.appendChild(document.createTextNode(' '));
+              item.appendChild(el('span', 'naka-ticker-price', formatPrice(p.price)));
+              item.appendChild(document.createTextNode(' '));
+              item.appendChild(el('span', 'naka-ticker-change ' + (p.change >= 0 ? 'naka-ticker-change--up' : 'naka-ticker-change--down'), formatChange(p.change)));
+              set.appendChild(item);
+              set.appendChild(el('span', 'naka-ticker-sep', '|'));
+            });
           }
         });
+        ticker.hidden = false;
+
+        var m = prices.migostr, row = document.getElementById('naka-migostr-price-row');
+        if (m && row) {
+          var val = document.getElementById('naka-migostr-price');
+          val.textContent = formatPrice(m.price) + ' ';
+          val.appendChild(el('span', m.change >= 0 ? 'up' : 'down', formatChange(m.change)));
+          row.hidden = false;
+        }
       }
-      function fetchPrices() {
-        fetch(API_URL)
-          .then(function(res) { return res.json(); })
-          .then(function(data) { updateTicker(data); })
-          .catch(function() {});
+
+      function refresh() {
+        Promise.all([fetchMajors(), fetchMigostr()]).then(function(results) {
+          results.forEach(function(r) { Object.keys(r).forEach(function(k) { prices[k] = r[k]; }); });
+          render();
+        });
       }
-      fetchPrices();
-      setInterval(fetchPrices, 60000);
+      refresh();
+      setInterval(refresh, 60000);
+
+      // How to Play dialogs
+      document.querySelectorAll('[data-howto]').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          var d = document.getElementById('howto-' + btn.getAttribute('data-howto'));
+          if (d && d.showModal) d.showModal();
+        });
+      });
+      document.querySelectorAll('.naka-howto').forEach(function(d) {
+        d.addEventListener('click', function(e) { if (e.target === d) d.close(); });
+        d.querySelectorAll('[data-howto-close]').forEach(function(b) {
+          b.addEventListener('click', function() { d.close(); });
+        });
+      });
     })();
   </script>
 </body>

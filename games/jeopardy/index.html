@@ -281,10 +281,10 @@ const CATEGORIES = [
     name: "Nakamigos Lore",
     clues: [
       { value: 200, q: "This is the total supply of the original Nakamigos NFT collection.", a: ["20000", "20,000", "twenty thousand"] },
-      { value: 400, q: "Nakamigos was created by this well-known NFT brand, also behind another famous PFP project.", a: ["yuga labs", "yuga"] },
+      { value: 400, q: "Nakamigos was created by this anonymous NFT studio, which went on to release Nakamigos-CLOAKS.", a: ["hifo labs", "hifo", "hifolabs"] },
       { value: 600, q: "The blockchain network where Nakamigos NFTs live.", a: ["ethereum", "eth"] },
-      { value: 800, q: "This meme token is associated with the Nakamigos ecosystem and community.", a: ["meegs", "meeg", "$meegs"] },
-      { value: 1000, q: "The year that the Nakamigos collection officially launched.", a: ["2023"] },
+      { value: 800, q: "This community strategy token on Base, ticker $MIGOSTR, is part of the Nakamigo.ai ecosystem.", a: ["migostrategy", "migo strategy", "migostr", "migo"] },
+      { value: 1000, q: "The year the Nakamigos collection launched, on the 14th anniversary of the Bitcoin whitepaper.", a: ["2022"] },
     ]
   },
   {
@@ -333,7 +333,7 @@ const CATEGORIES = [
       { value: 200, q: "DeFi is short for this two-word term.", a: ["decentralized finance"] },
       { value: 400, q: "This is the most widely used stablecoin, pegged to the US dollar and issued by Tether.", a: ["usdt", "tether"] },
       { value: 600, q: "This protocol lets users swap tokens directly on Ethereum without an order book.", a: ["uniswap", "uni"] },
-      { value: 800, q: "A DAO is a Decentralized Autonomous one of these.", a: ["organization"] },
+      { value: 800, q: "A DAO is a Decentralized Autonomous one of these.", a: ["organization", "organisation"] },
       { value: 1000, q: "This Layer 2 scaling solution uses optimistic rollups and has its own OP token.", a: ["optimism", "op"] },
     ]
   }
@@ -496,16 +496,45 @@ function startTimer() {
   }, 1000);
 }
 
+// ─── ANSWER MATCHING ─────────────────────────────────────
+// Strip question phrasing, articles, punctuation and spacing so
+// "What is the Bored Ape Yacht Club?" == "bored ape yacht club".
+function normalizeAnswer(str) {
+  return String(str).toLowerCase().trim()
+    .replace(/^(what|who|where|when|which)('s|\s+(is|are|was|were))\s+/, '')
+    .replace(/^(it's|its|it is)\s+/, '')
+    .replace(/^(the|a|an)\s+/, '')
+    .replace(/[^a-z0-9]/g, '');
+}
+
+function editDistance(a, b) {
+  const row = Array.from({ length: b.length + 1 }, (_, j) => j);
+  for (let i = 1; i <= a.length; i++) {
+    let prev = row[0];
+    row[0] = i;
+    for (let j = 1; j <= b.length; j++) {
+      const tmp = row[j];
+      row[j] = Math.min(row[j] + 1, row[j - 1] + 1, prev + (a[i - 1] === b[j - 1] ? 0 : 1));
+      prev = tmp;
+    }
+  }
+  return row[b.length];
+}
+
+// Exact match after normalizing, plus a small typo allowance for longer
+// word answers ("etherium" -> "ethereum"). Numbers and short answers must
+// be exact, and partial words never count ("moonbirds" is not "moon").
+function answersMatch(user, accepted) {
+  if (user === accepted) return true;
+  if (/\d/.test(accepted) || accepted.length < 5) return false;
+  const allowed = accepted.length >= 10 ? 2 : 1;
+  return Math.abs(user.length - accepted.length) <= allowed && editDistance(user, accepted) <= allowed;
+}
+
 function submitAnswer() {
   clearInterval(timerInterval);
-  const userAnswer = answerInput.value.trim().toLowerCase()
-    .replace(/^(what|who|where|when|why|how)\s+(is|are|was|were|did)\s+/i, '')
-    .replace(/[?.,!]/g, '')
-    .trim();
-  const correct = currentClue.clue.a.some(a => {
-    const accepted = a.toLowerCase();
-    return userAnswer === accepted || userAnswer.includes(accepted) || accepted.includes(userAnswer);
-  });
+  const userAnswer = normalizeAnswer(answerInput.value);
+  const correct = userAnswer.length > 0 && currentClue.clue.a.some(a => answersMatch(userAnswer, normalizeAnswer(a)));
 
   if (correct) {
     score += currentWager;
