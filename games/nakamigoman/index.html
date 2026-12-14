@@ -1267,6 +1267,7 @@
       overlayPause.classList.add('hidden'); overlayGameOver.classList.add('hidden'); overlayWin.classList.add('hidden');
       menuPopup.classList.add('hidden');
       gameRunning = true;
+      requestRunTicket();
       startBgMusic();
     }
 
@@ -1446,19 +1447,37 @@
       if (local.length > 100) local = local.slice(0, 100);
       saveLocalLeaderboard(local);
 
-      // Submit to external API if configured
-      if (LEADERBOARD_API) {
-        // text/plain avoids a CORS preflight, which Apps Script can't answer.
-        fetch(LEADERBOARD_API, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({
-            action: 'addScore', game: 'nakamigoman',
-            name: entry.name, score: entry.score, level: entry.level,
-            character: entry.character, email: entry.email, wallet: entry.wallet
-          })
+      // Submit to the shared leaderboard with this run's ticket
+      if (LEADERBOARD_API && runTicket) {
+        runTicket.then(function(token) {
+          if (!token) return;
+          // text/plain avoids a CORS preflight, which Apps Script can't answer.
+          return fetch(LEADERBOARD_API, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({
+              action: 'addScore', game: 'nakamigoman', token: token,
+              name: entry.name, score: entry.score, level: entry.level,
+              character: entry.character, email: entry.email, wallet: entry.wallet
+            })
+          });
         }).catch(function() {});
       }
+    }
+
+    // The server only accepts scores carrying a ticket issued when the run
+    // began, and checks the score is possible in the time since then.
+    var runTicket = null;
+    function requestRunTicket() {
+      runTicket = null;
+      if (!LEADERBOARD_API) return;
+      runTicket = fetch(LEADERBOARD_API, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action: 'startRun', game: 'nakamigoman' })
+      }).then(function(r) { return r.json(); })
+        .then(function(d) { return d && d.success ? d.token : null; })
+        .catch(function() { return null; });
     }
 
     function filterByPeriod(entries, period) {

@@ -488,6 +488,7 @@
     document.body.classList.add('playing');
     el('hud').hidden = false; el('ammo').hidden = false;
     audio();
+    requestRunTicket();
     nextWave();
   }
 
@@ -877,17 +878,34 @@
     return localScores().filter(function(s) { return !cutoff || s.ts >= cutoff; })
       .sort(function(a, b) { return b.score - a.score; }).slice(0, 25);
   }
+  // The server only accepts a score with a ticket issued when the run began,
+  // and checks the score is possible in the time since then.
+  var runTicket = null;
+  function requestRunTicket() {
+    runTicket = null;
+    if (!LB_URL) return;
+    var p = fetch(LB_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'startRun', game: GAME_ID }) })
+      .then(function(r) { return r.json(); })
+      .then(function(d) { return d && d.success ? d.token : null; })
+      .catch(function() { return null; });
+    runTicket = p;
+  }
   function submitScore(entry) {
     var list = localScores();
     list.push({ name: entry.name, score: entry.score, level: entry.level, ts: Date.now() });
     list.sort(function(a, b) { return b.score - a.score; });
     localStorage.setItem(LOCAL_LB_KEY, JSON.stringify(list.slice(0, 100)));
     if (!LB_URL) return Promise.resolve('local');
-    var body = { action: 'addScore', game: GAME_ID, character: '' };
-    Object.keys(entry).forEach(function(k) { body[k] = entry[k]; });
-    // text/plain avoids a CORS preflight, which Apps Script can't answer.
-    return fetch(LB_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) })
-      .then(function(r) { return r.json(); })
+    var ticket = runTicket; runTicket = null;
+    if (!ticket) return Promise.resolve('local');
+    return ticket.then(function(token) {
+      if (!token) return { success: false };
+      var body = { action: 'addScore', game: GAME_ID, character: '', token: token };
+      Object.keys(entry).forEach(function(k) { body[k] = entry[k]; });
+      // text/plain avoids a CORS preflight, which Apps Script can't answer.
+      return fetch(LB_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) })
+        .then(function(r) { return r.json(); });
+    })
       .then(function(d) { return d && d.success ? 'global' : 'local'; })
       .catch(function() { return 'local'; });
   }
