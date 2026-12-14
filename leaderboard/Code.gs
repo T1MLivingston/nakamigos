@@ -283,3 +283,92 @@ function testSetup() {
   Logger.log('Games: ' + Object.keys(GAMES).join(', '));
   Logger.log('Cloak Hunt cap after 60s: ' + GAMES.cloakhunt.maxScore(60) + ' points, wave ' + GAMES.cloakhunt.maxLevel(60));
 }
+
+// ---------------------------------------------------------------------------
+// Privacy tools (see nakamigo.ai/privacy)
+// ---------------------------------------------------------------------------
+
+var CONTACT_RETENTION_DAYS = 90; // emails/wallets are erased after this many days
+
+/** Finds a column by header name (case/space-insensitive). Returns 1-based index or 0. */
+function privacyCol_(headers, names) {
+  for (var i = 0; i < headers.length; i++) {
+    var h = String(headers[i] || '').toLowerCase().replace(/[\s_]+/g, '');
+    if (names.indexOf(h) >= 0) return i + 1;
+  }
+  return 0;
+}
+
+/**
+ * Blanks email and wallet on rows older than CONTACT_RETENTION_DAYS.
+ * Runs daily once you've run installPrivacyTrigger(); you can also run it by hand.
+ */
+function purgeOldContactInfo() {
+  var sheet = getSheet();
+  var last = sheet.getLastRow();
+  if (last <= 1) return;
+  var width = sheet.getLastColumn();
+  var headers = sheet.getRange(1, 1, 1, width).getValues()[0];
+  var cTime = privacyCol_(headers, ['timestamp']);
+  var cols = [privacyCol_(headers, ['email', 'playeremail', 'emailhash']), privacyCol_(headers, ['wallet', 'walletaddress'])]
+    .filter(function(c) { return c > 0; });
+  if (!cTime || !cols.length) return;
+  var cutoff = Date.now() - CONTACT_RETENTION_DAYS * 864e5;
+  var times = sheet.getRange(2, cTime, last - 1, 1).getValues();
+  var cleared = 0;
+  cols.forEach(function(c) {
+    var range = sheet.getRange(2, c, last - 1, 1);
+    var vals = range.getValues();
+    var changed = false;
+    for (var r = 0; r < vals.length; r++) {
+      var t = new Date(times[r][0]).getTime();
+      if (vals[r][0] !== '' && t && t < cutoff) { vals[r][0] = ''; changed = true; cleared++; }
+    }
+    if (changed) range.setValues(vals);
+  });
+  Logger.log('Cleared ' + cleared + ' email/wallet value(s) older than ' + CONTACT_RETENTION_DAYS + ' days.');
+}
+
+/** Run once: schedules purgeOldContactInfo every day around 3am. */
+function installPrivacyTrigger() {
+  ScriptApp.getProjectTriggers().forEach(function(t) {
+    if (t.getHandlerFunction() === 'purgeOldContactInfo') ScriptApp.deleteTrigger(t);
+  });
+  ScriptApp.newTrigger('purgeOldContactInfo').timeBased().everyDays(1).atHour(3).create();
+  Logger.log('Daily privacy clean-up scheduled.');
+}
+
+/**
+ * Handles a deletion request. Edit the two values below, then Run.
+ * Deletes every row whose player name OR email OR wallet matches (case-insensitive).
+ * Leave a value as '' to ignore it.
+ */
+function deletePlayerData() {
+  var NAME = '';           // e.g. 'BeanKing'
+  var EMAIL_OR_WALLET = ''; // e.g. 'someone@example.com' or '0xabc...'
+  deletePlayerRows_(NAME, EMAIL_OR_WALLET);
+}
+
+function deletePlayerRows_(name, contact) {
+  name = String(name || '').trim().toLowerCase();
+  contact = String(contact || '').trim().toLowerCase();
+  if (!name && !contact) { Logger.log('Set NAME and/or EMAIL_OR_WALLET first.'); return 0; }
+  var sheet = getSheet();
+  var last = sheet.getLastRow();
+  if (last <= 1) return 0;
+  var data = sheet.getRange(1, 1, last, sheet.getLastColumn()).getValues();
+  var cName = privacyCol_(data[0], ['name', 'playername']);
+  var cEmail = privacyCol_(data[0], ['email', 'playeremail', 'emailhash']);
+  var cWallet = privacyCol_(data[0], ['wallet', 'walletaddress']);
+  var removed = 0;
+  for (var r = data.length - 1; r >= 1; r--) {
+    var row = data[r];
+    var hit = (name && cName && String(row[cName - 1]).trim().toLowerCase() === name) ||
+              (contact && cEmail && String(row[cEmail - 1]).trim().toLowerCase() === contact) ||
+              (contact && cWallet && String(row[cWallet - 1]).trim().toLowerCase() === contact);
+    if (hit) { sheet.deleteRow(r + 1); removed++; }
+  }
+  CacheService.getScriptCache().removeAll(['rows', 'allScores']);
+  Logger.log('Deleted ' + removed + ' row(s). Also check File > Version history if you need it gone from old versions.');
+  return removed;
+}
