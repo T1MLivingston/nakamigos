@@ -1,3 +1,4 @@
+/** @OnlyCurrentDoc */
 /**
  * Nakamigos Arcade Leaderboard (Google Apps Script)
  *
