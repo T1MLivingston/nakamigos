@@ -7,7 +7,7 @@ export.
 
 | Game | Backend | Script file | Where the URL goes |
 |---|---|---|---|
-| Bean Wars | Its own sheet + script | `google-apps-script/Code.gs` in the **bean-wars** repo | GitHub variable `VITE_GOOGLE_SCRIPT_URL` (falls back to the URL in `src/config.js`) |
+| Bean Wars | Its own sheet + script | `google-apps-script/Code.gs` in the **bean-wars** repo | `src/config.js` in the bean-wars repo |
 | Cloak Hunt, Nakamigo Man | One shared "arcade" sheet + script | `leaderboard/Code.gs` in this repo | `games/arcade-config.js` in this repo |
 
 Use one Google account for both, ideally a shared project account rather than a
