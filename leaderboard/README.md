@@ -34,13 +34,12 @@ so the simplest fix is a fresh deployment. The new script needs **no API key**.
 4. **Deploy.** Choose *Deploy > New deployment*, click the gear, pick
    **Web app**, set *Execute as: Me* and *Who has access: Anyone*, click
    **Deploy**, and copy the Web app URL (it ends in `/exec`).
-5. **Point the game at it.** In the bean-wars repo, go to *Settings > Secrets
-   and variables > Actions > Variables* and set `VITE_GOOGLE_SCRIPT_URL` to the
-   new URL. (The `VITE_BEANWARS_API_KEY` secret is no longer used; you can
-   delete it.)
+5. **Point the game at it.** Put the URL in `src/config.js`
+   (`DEFAULT_GOOGLE_SCRIPT_URL`) in the bean-wars repo. The old
+   `VITE_GOOGLE_SCRIPT_URL` and `VITE_BEANWARS_API_KEY` repository settings are
+   no longer used and can be deleted.
 6. **Ship it.** Merge the fix branch into `main`. The *Deploy to GitHub Pages*
-   action rebuilds the game with the new URL. If you change the URL later,
-   rerun *Actions > Deploy to GitHub Pages > Run workflow*.
+   action rebuilds the game with the new URL.
 7. **Test it.**
    - Open `<your /exec URL>?action=getScores&limit=5` in a browser. You should
      see `{"success":true,"scores":[...]}`.
