@@ -829,7 +829,7 @@
     }
 
     /* ========================
-       CHAOS AGENT CARD (hero)
+       AGENT 3837 CARD (hero)
     ======================== */
     .naka-chaos-card {
       display: flex;
@@ -870,6 +870,18 @@
     }
     .naka-chaos-title { font-family: 'Silkscreen', cursive; font-size: 0.85rem; color: #fff; }
     .naka-chaos-sub { font-size: 0.8rem; color: #9498c4; }
+    .naka-coming-grid:has(> :only-child) { grid-template-columns: minmax(0, 560px); }
+    .naka-agents-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 18px; margin-top: 24px; }
+    .naka-agent-card {
+      display: flex; gap: 16px; align-items: flex-start; text-decoration: none;
+      background: linear-gradient(160deg, rgba(40, 6, 48, 0.9), rgba(4, 2, 48, 0.95));
+      border: 1px solid rgba(255, 75, 106, 0.3); border-radius: 14px; padding: 20px;
+      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+    }
+    .naka-agent-card:hover { transform: translateY(-3px); border-color: rgba(255, 75, 106, 0.7); box-shadow: 0 8px 30px rgba(255, 75, 106, 0.2); }
+    .naka-agent-body { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
+    .naka-agent-name { font-family: 'Silkscreen', cursive; font-size: 1.1rem; color: #fff; }
+    .naka-agent-desc { font-size: 0.9rem; color: #9498c4; line-height: 1.5; }
     .naka-nav-links a.naka-nav-chaos { color: #ff8aa0; }
     .naka-nav-links a.naka-nav-chaos:hover { color: #ff4b6a; }
     /* ========================
@@ -942,8 +954,8 @@
   <nav class="naka-nav" role="navigation" aria-label="Main navigation">
     <div class="naka-nav-inner">
       <a href="/" class="naka-nav-brand">
-        <img src="https://cdn.prod.website-files.com/64aa957da446d8dc44869f81/694e9a4fbdd7184b657c0f77_n_17763%20Small.jpeg" alt="Nakamigo" class="naka-nav-avatar">
-        <span class="naka-nav-logo">NAKAMIGOS</span>
+        <img src="https://cdn.prod.website-files.com/64aa957da446d8dc44869f81/694e9a4fbdd7184b657c0f77_n_17763%20Small.jpeg" alt="Nakamigo.ai" class="naka-nav-avatar">
+        <span class="naka-nav-logo">NAKAMIGO.AI</span>
       </a>
       <ul class="naka-nav-links">
         <li><a href="#play">PLAY</a></li>
@@ -951,7 +963,7 @@
         <li><a href="#lore">LORE</a></li>
         <li><a href="#links">LINKS</a></li>
         <li><a href="#art">ART</a></li>
-        <li><a href="https://x.com/ChaosAgent3837" target="_blank" rel="noopener noreferrer" class="naka-nav-chaos">CHAOS</a></li>
+        <li><a href="#agents" class="naka-nav-chaos">AGENTS</a></li>
       </ul>
     </div>
   </nav>
@@ -960,12 +972,12 @@
     <div class="naka-hero-left">
       <h1>Community Hub</h1>
       <p>The Nakamigos community, the games being built, the $MIGOSTR strategy token, and the lore that ties it all together.</p>
-      <a href="https://x.com/ChaosAgent3837" target="_blank" rel="noopener noreferrer" class="naka-chaos-card">
+      <a href="https://x.com/Agent3837" target="_blank" rel="noopener noreferrer" class="naka-chaos-card">
         <span class="naka-chaos-icon" aria-hidden="true">&#9889;</span>
         <span class="naka-chaos-text">
-          <span class="naka-chaos-kicker">New &middot; Community bot</span>
-          <span class="naka-chaos-title">Chaos Agent</span>
-          <span class="naka-chaos-sub">Now live on X. Follow @ChaosAgent3837</span>
+          <span class="naka-chaos-kicker">New &middot; Founding agent</span>
+          <span class="naka-chaos-title">Agent 3837</span>
+          <span class="naka-chaos-sub">Now live on X. Follow @Agent3837</span>
         </span>
       </a>
     </div>
@@ -1022,7 +1034,7 @@
         <div class="naka-game-body">
           <span class="naka-badge">NEW</span>
           <h3>Cloak Hunt</h3>
-          <p>Blast the Cloaks out of the Nakamigo City sky. Spare the Migos, catch the Chaos Agent.</p>
+          <p>Blast the Cloaks out of the Nakamigo City sky. Spare the Migos, catch Agent 3837.</p>
         </div>
         <div class="naka-game-actions">
           <a href="/games/cloakhunt/" class="naka-btn naka-btn--primary naka-btn--small">Play</a>
@@ -1090,7 +1102,7 @@
       <li><strong>Aim and fire:</strong> click on desktop or tap on your phone. Every shot uses one bean.</li>
       <li><strong>Red rings are Cloaks:</strong> blast them. Each one that escapes costs a heart.</li>
       <li><strong>Blue rings are Migos:</strong> hold your fire. Friendly fire costs a heart.</li>
-      <li>Bitcoin is a fast bonus target, and catching the <strong>Chaos Agent</strong> gives big points plus a heart back.</li>
+      <li>Bitcoin is a fast bonus target, and catching <strong>Agent 3837</strong> gives big points plus a heart back.</li>
       <li>Chain hits for a combo multiplier, clear a whole wave for a Perfect bonus, and survive the Chaos Wave every 5th round.</li>
     </ul>
     <div class="naka-howto-actions">
@@ -1170,6 +1182,8 @@
           <p><strong>Nakamigos</strong> are 20,000 unique 24x24 pixel characters on Ethereum, "friends of Nakamoto." Created by the anonymous HiFo Labs, the collection appeared on October 31, 2022, the 14th anniversary of the Bitcoin whitepaper.</p>
           <p><strong>HiFo Labs</strong> went on to release Nakamigos-CLOAKS (20,000 characters with worldwide gaming rights), Crypto Trading Cards (1880-1979), Hal Froggy Bobbleheads, and Fukuhedrons on Bitcoin Ordinals. Holders receive full commercial rights to their NFTs.</p>
           <p><strong>Nakamigo.ai</strong> emerged as a community-driven AI project, not affiliated with HiFo Labs, but rooted in the same culture. It brings together the MigoStrategy token, community tools, and a growing ecosystem of games and experiments built by Nakamigos holders.</p>
+          <p><strong>Beeple and "Chapter 2":</strong> Beeple promised to create "Chapter 2" for the project if the community hit a 1 ETH floor price, and he made an Everyday piece called "Pray" in honor of the collection.</p>
+          <p><strong>The "CryptoPunks Prequel" prank:</strong> In August 2025, at a Beeple Studios event, Beeple presented a fake AI-generated interview claiming Nakamigos was secretly a Larva Labs project that predated CryptoPunks. The floor price surged about 140% and trading volume spiked 3,800% within hours, before the reveal.</p>
           <p>The lore is still being written. Every game shipped, every tool built, every community call, it all adds to the story.</p>
         </div>
       </div>
@@ -1186,7 +1200,7 @@
       >
       <div class="naka-section-char-content">
         <h2 class="naka-heading">Links</h2>
-        <p class="naka-subheading">Official channels and community resources.</p>
+        <p class="naka-subheading">Official HiFo Labs channels, Nakamigo.ai projects, and community resources.</p>
         <div class="naka-links-section">
           <div class="naka-links-col">
             <h3>HiFo Labs Official</h3>
@@ -1203,13 +1217,16 @@
               <a href="https://opensea.io/collection/nakamigos" target="_blank" rel="noopener noreferrer" class="naka-link-item">
                 OpenSea <span class="naka-link-label">collection</span>
               </a>
+              <a href="https://etherscan.io/token/0xd774557b647330c91bf44cfeab205095f7e6c367" target="_blank" rel="noopener noreferrer" class="naka-link-item">
+                NKMGS NFT Contract <span class="naka-link-label">etherscan</span>
+              </a>
             </div>
           </div>
           <div class="naka-links-col">
-            <h3>Community</h3>
+            <h3>Nakamigo.ai</h3>
             <div class="naka-links-list">
-              <a href="https://x.com/ChaosAgent3837" target="_blank" rel="noopener noreferrer" class="naka-link-item">
-                Chaos Agent <span class="naka-link-label">@ChaosAgent3837</span>
+              <a href="https://x.com/Agent3837" target="_blank" rel="noopener noreferrer" class="naka-link-item">
+                Agent 3837 <span class="naka-link-label">@Agent3837</span>
               </a>
               <a href="/migostrategy/" class="naka-link-item">
                 MigoStrategy <span class="naka-link-label">$MIGOSTR</span>
@@ -1220,14 +1237,19 @@
               <a href="https://dexscreener.com/base/0x4f1dE1f444BCAC64364e6BF2f6c0FE09d5614B77" target="_blank" rel="noopener noreferrer" class="naka-link-item">
                 Token Chart <span class="naka-link-label">dexscreener</span>
               </a>
-              <a href="https://etherscan.io/token/0xd774557b647330c91bf44cfeab205095f7e6c367" target="_blank" rel="noopener noreferrer" class="naka-link-item">
-                NKMGS NFT Contract <span class="naka-link-label">etherscan</span>
+              <a href="https://t1mlivingston.github.io/bean-wars/" target="_blank" rel="noopener noreferrer" class="naka-link-item">
+                Cloaks vs Migos <span class="naka-link-label">bean wars</span>
               </a>
+            </div>
+          </div>
+          <div class="naka-links-col">
+            <h3>Community</h3>
+            <div class="naka-links-list">
               <a href="https://x.com/search?q=from%3Abeeple%20nakamigos&amp;f=media" target="_blank" rel="noopener noreferrer" class="naka-link-item">
                 Beeple &times; Nakamigos <span class="naka-link-label">his Nakamigos posts</span>
               </a>
-              <a href="https://t1mlivingston.github.io/bean-wars/" target="_blank" rel="noopener noreferrer" class="naka-link-item">
-                Cloaks vs Migos <span class="naka-link-label">bean wars</span>
+              <a href="https://x.com/MillsxArt" target="_blank" rel="noopener noreferrer" class="naka-link-item">
+                Mills <span class="naka-link-label">@MillsxArt</span>
               </a>
             </div>
           </div>
@@ -1266,54 +1288,25 @@
               </div>
             </div>
           </article>
-
-          <!-- Beeple Card -->
-          <article class="naka-coming-card naka-coming-card--active">
-            <div class="naka-coming-card-body">
-              <h3>Beeple</h3>
-              <div class="naka-artist-highlight">
-                <p><strong style="color: #00A3FF;">Mike Winkelmann</strong>, known as Beeple, is the digital artist who shattered records when his <em>Everydays: The First 5000 Days</em> sold for $69.3 million at Christie's on March 12, 2021, purchased by MetaKovan for 42,329 ETH. It was the first purely NFT-based artwork sold at a major auction house, making him one of the three most valuable living artists alongside David Hockney and Jeff Koons. He's created one new digital artwork from scratch every single day since May 1, 2007.</p>
-
-                <p>His connection to Nakamigos started when he promised to create <strong style="color: #EB00FF;">"Chapter 2"</strong> for the project if the community hit a 1 ETH floor price, and he created an Everyday piece called "Pray" in honor of the collection. In August 2025, at a Beeple Studios event, he pulled off the infamous <strong style="color: #EB00FF;">"CryptoPunks Prequel" prank</strong>, presenting a fake AI-generated interview claiming Nakamigos was secretly a Larva Labs project that predated CryptoPunks. The floor price surged ~140% and trading volume spiked +3,800% within hours before the reveal. He also built <em>HUMAN ONE</em>, a 7-foot hybrid physical/digital sculpture that sold for $28.9 million at Christie's.</p>
-
-                <blockquote>
-                  "I believe we are witnessing the beginning of the next chapter in art history, digital art."
-                  <cite>-- Beeple</cite>
-                </blockquote>
-
-                <blockquote>
-                  "NFTs have been hated for so much longer than they were loved."
-                  <cite>-- Beeple, Royal Academy of Arts (2024)</cite>
-                </blockquote>
-
-                <div class="naka-artist-stats">
-                  <div class="naka-artist-stat">
-                    <span class="naka-artist-stat-value">$69.3M</span>
-                    <span class="naka-artist-stat-label">Everydays Sale</span>
-                  </div>
-                  <div class="naka-artist-stat">
-                    <span class="naka-artist-stat-value">$28.9M</span>
-                    <span class="naka-artist-stat-label">HUMAN ONE</span>
-                  </div>
-                  <div class="naka-artist-stat">
-                    <span class="naka-artist-stat-value">18+ Years</span>
-                    <span class="naka-artist-stat-label">Daily Streak</span>
-                  </div>
-                  <div class="naka-artist-stat">
-                    <span class="naka-artist-stat-value">+3,800%</span>
-                    <span class="naka-artist-stat-label">Nakamigos Spike</span>
-                  </div>
-                </div>
-
-                <div style="margin-top: 12px; display: flex; gap: 8px; flex-wrap: wrap;">
-                  <a href="https://x.com/beeple" target="_blank" rel="noopener noreferrer" class="naka-btn naka-btn--ghost naka-btn--small">@beeple on X</a>
-                  <a href="https://x.com/search?q=from%3Abeeple%20nakamigos&amp;f=media" target="_blank" rel="noopener noreferrer" class="naka-btn naka-btn--ghost naka-btn--small">Beeple &times; Nakamigos</a>
-                </div>
-              </div>
-            </div>
-          </article>
         </div>
       </div>
+    </div>
+  </section>
+  <hr class="naka-divider">
+  <!-- ========== AGENTS ========== -->
+  <section id="agents" class="naka-section">
+    <h2 class="naka-heading">Agents</h2>
+    <p class="naka-subheading">The Nakamigo.ai agents. More are on the way.</p>
+    <div class="naka-agents-grid">
+      <a href="https://x.com/Agent3837" target="_blank" rel="noopener noreferrer" class="naka-agent-card">
+        <span class="naka-chaos-icon" aria-hidden="true">&#9889;</span>
+        <span class="naka-agent-body">
+          <span class="naka-chaos-kicker">Founding agent</span>
+          <span class="naka-agent-name">Agent 3837</span>
+          <span class="naka-agent-desc">The first Nakamigo.ai agent, live on X. Follow @Agent3837 for drops, chaos and community updates.</span>
+          <span class="naka-btn naka-btn--ghost naka-btn--small">Follow on X</span>
+        </span>
+      </a>
     </div>
   </section>
   <hr class="naka-divider">

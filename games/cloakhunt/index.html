@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#05032e">
 <title>Cloak Hunt | Nakamigos</title>
-<meta name="description" content="Cloak Hunt: blast the Cloaks out of the Nakamigo City sky with beans. Spare the Migos, grab the Bitcoin, and watch out for the Chaos Agent.">
+<meta name="description" content="Cloak Hunt: blast the Cloaks out of the Nakamigo City sky with beans. Spare the Migos, grab the Bitcoin, and catch Agent 3837.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Inter:wght@400;600;700&family=VT323&display=swap" rel="stylesheet">
@@ -201,7 +201,7 @@
       <div><span class="dot cloak"></span><span><b>Cloak</b>: shoot it. Escapes cost a heart.</span></div>
       <div><span class="dot migo"></span><span><b>Migo</b>: friendly! Hitting one costs a heart.</span></div>
       <div><span class="dot btc">&#8383;</span><span><b>Bitcoin</b>: fast bonus target.</span></div>
-      <div><span class="dot chaos">&#9889;</span><span><b>Chaos Agent</b>: big bonus and a heart back.</span></div>
+      <div><span class="dot chaos">&#9889;</span><span><b>Agent 3837</b>: big bonus and a heart back.</span></div>
     </div>
     <div class="field">
       <label for="in-name">Your name</label>
@@ -233,7 +233,7 @@
       <li><b>Red rings are Cloaks.</b> Hit them for points. Each one that escapes costs a heart.</li>
       <li><b>Blue rings are Migos.</b> Hold your fire! Friendly fire costs a heart.</li>
       <li>Chain hits for a combo multiplier, and clear every Cloak in a wave for a <b>Perfect</b> bonus.</li>
-      <li>Every 5th wave is a <b>Chaos Wave</b>: the Chaos Agent scrambles the sky and everything flies wild.</li>
+      <li>Every 5th wave is a <b>Chaos Wave</b>: Agent 3837 scrambles the sky and everything flies wild.</li>
       <li>You have 5 hearts. <b>P</b> or <b>Esc</b> pauses, <b>M</b> mutes.</li>
     </ul>
     <div class="btn-row"><button class="btn primary" data-back type="button">GOT IT</button></div>
@@ -511,7 +511,7 @@
     spawnTimer = 0.3;
     state = 'banner'; stateTimer = 1.7;
     showBanner(chaosActive ? 'CHAOS WAVE' : 'WAVE ' + wave,
-               chaosActive ? 'The Chaos Agent scrambled the sky!' : (wave === 1 ? 'Blast the Cloaks. Spare the Migos.' : cloaks + ' Cloaks incoming'),
+               chaosActive ? 'Agent 3837 scrambled the sky!' : (wave === 1 ? 'Blast the Cloaks. Spare the Migos.' : cloaks + ' Cloaks incoming'),
                chaosActive);
     if (chaosActive) sfx.chaos(); else sfx.wave();
     updateHud();
@@ -590,7 +590,7 @@
       pts = Math.round(1000 * waveFactor());
       var healed = hearts < MAX_HEARTS;
       if (healed) hearts++;
-      popup(t.x, t.y, '+' + pts + (healed ? ' +❤' : '') + ' CHAOS!', '#ff4b6a', 1.4);
+      popup(t.x, t.y, '+' + pts + (healed ? ' +❤' : '') + ' AGENT 3837!', '#ff4b6a', 1.4);
       sfx.bonus(); sfx.chaos();
     }
     score += pts;
@@ -732,7 +732,7 @@
       ctx.fillStyle = '#fff'; ctx.font = Math.round(r * 1.05) + 'px sans-serif';
       ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('⚡', 0, r * 0.05);
       ctx.font = Math.round(r * 0.32) + 'px Silkscreen, monospace'; ctx.fillStyle = '#ffd0da';
-      ctx.fillText('CHAOS', 0, r * 1.35);
+      ctx.fillText('3837', 0, r * 1.35);
     } else {
       var ring = t.type === 'cloak' ? '#ff3b5c' : '#33c3ff';
       ctx.fillStyle = '#0a0d34';
