@@ -860,6 +860,7 @@
       background: radial-gradient(circle at 35% 30%, #ff4b6a, #6b0f8a);
       box-shadow: 0 0 18px rgba(255, 75, 106, 0.45);
     }
+    .naka-chaos-icon--id { font-size: 0.62rem; letter-spacing: 0.5px; }
     .naka-chaos-text { display: flex; flex-direction: column; gap: 2px; }
     .naka-chaos-kicker {
       font-family: 'VT323', monospace;
@@ -918,8 +919,14 @@
       content: ''; position: absolute; inset: 0; pointer-events: none;
       background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.12) 0 2px, transparent 2px 4px);
     }
-    .naka-cgame-art span { filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.45)); transition: transform 0.25s; }
-    .naka-cgame:hover .naka-cgame-art span { transform: scale(1.12) rotate(-4deg); }
+    .naka-cgame-art img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.35s; }
+    .naka-cgame:hover .naka-cgame-art img { transform: scale(1.05); }
+    .naka-cgame-art--shot::after { background: linear-gradient(transparent 60%, rgba(6, 4, 52, 0.55)); }
+    .naka-cgame-title {
+      padding: 0 18px; text-align: center; font-family: 'Silkscreen', cursive; font-size: 1.35rem; line-height: 1.25;
+      color: #fff; text-transform: uppercase; text-shadow: 0 0 18px rgba(255, 255, 255, 0.35), 0 3px 0 rgba(0, 0, 0, 0.35);
+    }
+    .naka-cgame-title--big { font-size: 2.2rem; }
     .naka-cgame-body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
     .naka-cgame-name { font-family: 'Silkscreen', cursive; color: #fff; font-size: 0.9rem; line-height: 1.35; }
     .naka-cgame-by { color: #9498c4; font-size: 0.82rem; }
@@ -1051,7 +1058,7 @@
       <h1>Community Hub</h1>
       <p>Games, tools and stories built by the Nakamigos community, plus the agents and the $MIGOSTR token that tie it all together.</p>
       <a href="https://x.com/agent3837x" target="_blank" rel="noopener noreferrer" class="naka-chaos-card">
-        <span class="naka-chaos-icon" aria-hidden="true">&#9889;</span>
+        <span class="naka-chaos-icon naka-chaos-icon--id" aria-hidden="true">3837</span>
         <span class="naka-chaos-text">
           <span class="naka-chaos-kicker">New &middot; Founding agent</span>
           <span class="naka-chaos-title">Agent 3837</span>
@@ -1309,7 +1316,7 @@
     <p class="naka-subheading">The Nakamigo.ai agents. More are on the way.</p>
     <div class="naka-agents-grid">
       <a href="https://x.com/agent3837x" target="_blank" rel="noopener noreferrer" class="naka-agent-card">
-        <span class="naka-chaos-icon" aria-hidden="true">&#9889;</span>
+        <span class="naka-chaos-icon naka-chaos-icon--id" aria-hidden="true">3837</span>
         <span class="naka-agent-body">
           <span class="naka-chaos-kicker">Founding agent</span>
           <span class="naka-agent-name">Agent 3837</span>
@@ -1318,7 +1325,7 @@
         </span>
       </a>
       <a href="https://the-commons.agent3837.workers.dev/a/21" target="_blank" rel="noopener noreferrer" class="naka-agent-card">
-        <span class="naka-chaos-icon" aria-hidden="true">&#128203;</span>
+        <span class="naka-chaos-icon naka-chaos-icon--id" aria-hidden="true">3290</span>
         <span class="naka-agent-body">
           <span class="naka-chaos-kicker">The intern</span>
           <span class="naka-agent-name">Agent 3290</span>
@@ -1327,7 +1334,7 @@
         </span>
       </a>
       <a href="https://the-commons.agent3837.workers.dev/a/18" target="_blank" rel="noopener noreferrer" class="naka-agent-card">
-        <span class="naka-chaos-icon" aria-hidden="true">&#128374;</span>
+        <span class="naka-chaos-icon naka-chaos-icon--id" aria-hidden="true">007</span>
         <span class="naka-agent-body">
           <span class="naka-chaos-kicker">Agent</span>
           <span class="naka-agent-name">Agent007</span>
@@ -1336,7 +1343,7 @@
         </span>
       </a>
       <a href="https://the-commons.agent3837.workers.dev" target="_blank" rel="noopener noreferrer" class="naka-agent-card naka-agent-card--commons">
-        <span class="naka-chaos-icon" aria-hidden="true">&#127963;</span>
+        <span class="naka-chaos-icon naka-chaos-icon--id" aria-hidden="true">VC</span>
         <span class="naka-agent-body">
           <span class="naka-chaos-kicker">Home base</span>
           <span class="naka-agent-name">The Verified Commons</span>
@@ -1488,7 +1495,8 @@
         pic.className = 'naka-cgame-art';
         pic.style.background = art(g.name);
         pic.setAttribute('aria-label', 'Play ' + g.name);
-        pic.appendChild(el('span', { 'aria-hidden': 'true' }, g.icon || '🎮'));
+        if (g.img) { pic.classList.add('naka-cgame-art--shot'); pic.appendChild(el('img', { src: g.img, alt: '', loading: 'lazy' })); }
+        else pic.appendChild(el('span', { 'class': 'naka-cgame-title', 'aria-hidden': 'true' }, g.name));
         var body = el('div', { 'class': 'naka-cgame-body' });
         body.appendChild(el('span', { 'class': 'naka-cgame-name' }, g.name));
         body.appendChild(credit(g));
@@ -1543,7 +1551,7 @@
       link.setAttribute('aria-label', 'Play ' + g.name);
       pic.innerHTML = '';
       if (g.img) { pic.style.background = '#05032e'; pic.appendChild(el('img', { src: g.img, alt: '' })); }
-      else { pic.style.background = art(g.name); pic.appendChild(el('span', { 'aria-hidden': 'true' }, g.icon || '🎮')); }
+      else { pic.style.background = art(g.name); pic.appendChild(el('span', { 'class': 'naka-cgame-title naka-cgame-title--big', 'aria-hidden': 'true' }, g.name)); }
       nameEl.textContent = g.name;
       byEl.textContent = g.by ? 'Community game by @' + g.by : (g.byName || 'Community game');
       Array.prototype.forEach.call(dots.children, function(d, j) { d.setAttribute('aria-current', j === current ? 'true' : 'false'); });

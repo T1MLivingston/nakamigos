@@ -7,7 +7,8 @@
  *   byName: use instead of "by" when the creator has no X handle
  *   url:   where it lives
  *   blurb: one short line about it (optional; ask the creator)
- *   icon:  one emoji for the card art (optional)
+ *   img:   screenshot for the game card, 800x500 in /images/community/ (optional;
+ *          without one the card shows the game's name as title art)
  *
  * games   -> the Community Arcade cards (also rotate in the hero spotlight)
  * worlds  -> Links > Community: worlds, lore and agents
@@ -15,12 +16,12 @@
  */
 window.NAKA_COMMUNITY = {
   games: [
-    { name: 'Beat the FUD', by: 'Aichehuehnchen', url: 'https://ai-chehuehnchen.github.io/beat-the-fud/', icon: '🥊' },
-    { name: 'Outrun the Dark', by: 'alperozdilart', url: 'https://www.alperozdil.com/outrunthedark', icon: '🌑' },
-    { name: 'Clanfall', by: 'internethokage', url: 'https://clanfall.nakapath.com/join.html', icon: '⚔️' },
-    { name: 'Taximigo', by: 'internethokage', url: 'https://taximigo.app/', icon: '🚕' },
-    { name: 'RUN CLOAKS RUN', by: '0xWalmark', url: 'https://runcloaksrun.netlify.app', icon: '🏃' },
-    { name: 'Escape the FUD & FUD Crush', by: 'Aichehuehnchen', url: 'https://ai-chehuehnchen.github.io/', icon: '🕹️' }
+    { name: 'Beat the FUD', by: 'Aichehuehnchen', url: 'https://ai-chehuehnchen.github.io/beat-the-fud/', img: '/images/community/beat-the-fud.webp' },
+    { name: 'Outrun the Dark', by: 'alperozdilart', url: 'https://www.alperozdil.com/outrunthedark' },
+    { name: 'Clanfall', by: 'internethokage', url: 'https://clanfall.nakapath.com/join.html', img: '/images/community/clanfall.webp' },
+    { name: 'Taximigo', by: 'internethokage', url: 'https://taximigo.app/', img: '/images/community/taximigo.webp' },
+    { name: 'RUN CLOAKS RUN', by: '0xWalmark', url: 'https://runcloaksrun.netlify.app', img: '/images/community/run-cloaks-run.webp' },
+    { name: 'FUD Crush', by: 'Aichehuehnchen', url: 'https://ai-chehuehnchen.github.io/fud-crush/', img: '/images/community/fud-crush.webp' }
   ],
   worlds: [
     { name: 'Nakamigoverse', by: 'pepsimigo', url: 'https://nakamigoverse.com' },
