@@ -17,7 +17,7 @@
 window.NAKA_COMMUNITY = {
   games: [
     { name: 'Beat the FUD', by: 'Aichehuehnchen', url: 'https://ai-chehuehnchen.github.io/beat-the-fud/', img: '/images/community/beat-the-fud.webp' },
-    { name: 'Outrun the Dark', by: 'alperozdilart', url: 'https://www.alperozdil.com/outrunthedark' },
+    { name: 'Outrun the Dark', by: 'alperozdilart', url: 'https://www.alperozdil.com/outrunthedark', img: '/images/community/outrun-the-dark.webp' },
     { name: 'Clanfall', by: 'internethokage', url: 'https://clanfall.nakapath.com/join.html', img: '/images/community/clanfall.webp' },
     { name: 'Taximigo', by: 'internethokage', url: 'https://taximigo.app/', img: '/images/community/taximigo.webp' },
     { name: 'RUN CLOAKS RUN', by: '0xWalmark', url: 'https://runcloaksrun.netlify.app', img: '/images/community/run-cloaks-run.webp' },
