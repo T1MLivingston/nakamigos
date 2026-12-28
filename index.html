@@ -870,6 +870,83 @@
     }
     .naka-chaos-title { font-family: 'Silkscreen', cursive; font-size: 0.85rem; color: #fff; }
     .naka-chaos-sub { font-size: 0.8rem; color: #9498c4; }
+    /* ========================
+       HERO SPOTLIGHT
+    ======================== */
+    .naka-spotlight {
+      background: linear-gradient(160deg, rgba(12, 8, 64, 0.9) 0%, rgba(4, 2, 48, 0.95) 100%);
+      border: 1px solid rgba(235, 0, 255, 0.25); border-radius: 14px; padding: 18px;
+      box-shadow: 0 0 40px rgba(235, 0, 255, 0.08);
+    }
+    .naka-spotlight-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 12px; }
+    .naka-spotlight-kicker { font-family: 'VT323', monospace; font-size: 1.05rem; color: #FF8A00; letter-spacing: 2px; text-transform: uppercase; }
+    .naka-spotlight-dots { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+    .naka-spotlight-dots button {
+      width: 9px; height: 9px; border-radius: 50%; border: 0; padding: 0; cursor: pointer;
+      background: rgba(148, 152, 196, 0.35); transition: background 0.2s, transform 0.2s;
+    }
+    .naka-spotlight-dots button[aria-current="true"] { background: #EB00FF; transform: scale(1.3); }
+    .naka-spotlight-stage { display: block; position: relative; text-decoration: none; border-radius: 10px; overflow: hidden; }
+    .naka-spotlight-art {
+      display: flex; align-items: center; justify-content: center; aspect-ratio: 16 / 10;
+      border-radius: 10px; overflow: hidden; font-size: 5rem; transition: opacity 0.35s;
+    }
+    .naka-spotlight-art img { width: 100%; height: 100%; object-fit: cover; }
+    .naka-spotlight-info {
+      position: absolute; left: 0; right: 0; bottom: 0; padding: 40px 16px 14px;
+      background: linear-gradient(transparent, rgba(2, 0, 40, 0.92)); display: flex; flex-direction: column;
+    }
+    .naka-spotlight-name { font-family: 'Silkscreen', cursive; color: #fff; font-size: 1.15rem; }
+    .naka-spotlight-by { color: #9498c4; font-size: 0.85rem; }
+    .naka-spotlight-play { position: absolute; right: 14px; bottom: 16px; }
+    .naka-spotlight-stage:hover .naka-spotlight-art { filter: brightness(1.12); }
+    /* ========================
+       COMMUNITY ARCADE
+    ======================== */
+    .naka-arcade-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 18px; }
+    .naka-cgame {
+      display: flex; flex-direction: column; border-radius: 14px; overflow: hidden;
+      background: rgba(6, 4, 52, 0.95); border: 1px solid rgba(0, 163, 255, 0.15);
+      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+    }
+    .naka-cgame:hover { transform: translateY(-4px); border-color: rgba(235, 0, 255, 0.55); box-shadow: 0 10px 30px rgba(235, 0, 255, 0.18); }
+    .naka-cgame-art {
+      position: relative; display: flex; align-items: center; justify-content: center;
+      aspect-ratio: 4 / 3; font-size: 3.6rem; text-decoration: none; overflow: hidden;
+    }
+    .naka-cgame-art::after {
+      content: ''; position: absolute; inset: 0; pointer-events: none;
+      background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.12) 0 2px, transparent 2px 4px);
+    }
+    .naka-cgame-art span { filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.45)); transition: transform 0.25s; }
+    .naka-cgame:hover .naka-cgame-art span { transform: scale(1.12) rotate(-4deg); }
+    .naka-cgame-body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
+    .naka-cgame-name { font-family: 'Silkscreen', cursive; color: #fff; font-size: 0.9rem; line-height: 1.35; }
+    .naka-cgame-by { color: #9498c4; font-size: 0.82rem; }
+    .naka-cgame-by a { color: #00A3FF; text-decoration: none; }
+    .naka-cgame-by a:hover { text-decoration: underline; }
+    .naka-cgame .naka-btn { margin-top: auto; align-self: flex-start; }
+    .naka-cgame-body .naka-cgame-by { margin-bottom: 10px; }
+    .naka-cgame--cta { border-style: dashed; justify-content: center; }
+    .naka-cgame--cta .naka-cgame-body { justify-content: center; text-align: left; }
+    /* ========================
+       COMMUNITY LINKS
+    ======================== */
+    .naka-community-links { margin-top: 36px; }
+    .naka-community-title {
+      font-family: 'VT323', monospace; font-size: 1.15rem; color: #5c608e; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 4px;
+    }
+    .naka-community-sub { font-size: 0.85rem; color: #9498c4; font-weight: 600; margin: 16px 0 10px; }
+    .naka-community-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+    .naka-community-item {
+      display: flex; flex-direction: column; gap: 2px; padding: 12px 14px; border-radius: 10px; text-decoration: none;
+      background: rgba(6, 4, 52, 0.85); border: 1px solid rgba(0, 163, 255, 0.1); transition: border-color 0.2s, background 0.2s;
+    }
+    .naka-community-item:hover { border-color: rgba(0, 163, 255, 0.45); background: rgba(12, 8, 70, 0.95); }
+    .naka-community-item strong { color: #d0d4f0; font-weight: 600; font-size: 0.92rem; }
+    .naka-community-item span { color: #5c608e; font-family: 'VT323', monospace; font-size: 0.95rem; }
+    .naka-token-card { max-width: 760px; }
+    @media (max-width: 960px) { .naka-spotlight { max-width: 560px; } }
     .naka-coming-grid:has(> :only-child) { grid-template-columns: minmax(0, 560px); }
     .naka-agents-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 18px; margin-top: 24px; }
     .naka-agent-card {
@@ -959,59 +1036,42 @@
       </a>
       <ul class="naka-nav-links">
         <li><a href="#play">PLAY</a></li>
-        <li><a href="#token">TOKEN</a></li>
-        <li><a href="#lore">LORE</a></li>
+        <li><a href="#community">COMMUNITY</a></li>
         <li><a href="#links">LINKS</a></li>
-        <li><a href="#art">ART</a></li>
         <li><a href="#agents" class="naka-nav-chaos">AGENTS</a></li>
+        <li><a href="#lore">LORE</a></li>
+        <li><a href="#art">ART</a></li>
+        <li><a href="#token">TOKEN</a></li>
       </ul>
     </div>
   </nav>
-  <!-- ========== HERO (two-column: Community Hub left, $MIGOSTR right) ========== -->
+  <!-- ========== HERO (Community Hub + Agent 3837 left, game spotlight right) ========== -->
   <header class="naka-hero">
     <div class="naka-hero-left">
       <h1>Community Hub</h1>
-      <p>The Nakamigos community, the games being built, the $MIGOSTR strategy token, and the lore that ties it all together.</p>
-      <a href="https://x.com/Agent3837" target="_blank" rel="noopener noreferrer" class="naka-chaos-card">
+      <p>Games, tools and stories built by the Nakamigos community, plus the agents and the $MIGOSTR token that tie it all together.</p>
+      <a href="https://x.com/agent3837x" target="_blank" rel="noopener noreferrer" class="naka-chaos-card">
         <span class="naka-chaos-icon" aria-hidden="true">&#9889;</span>
         <span class="naka-chaos-text">
           <span class="naka-chaos-kicker">New &middot; Founding agent</span>
           <span class="naka-chaos-title">Agent 3837</span>
-          <span class="naka-chaos-sub">Now live on X. Follow @Agent3837</span>
+          <span class="naka-chaos-sub">Now live on X. Follow @agent3837x</span>
         </span>
       </a>
     </div>
-    <div class="naka-hero-right" id="token">
-      <div class="naka-hero-top-row">
-        <img src="https://cdn.prod.website-files.com/64aa957da446d8dc44869f81/694e9a4fbdd7184b657c0f77_n_17763%20Small.jpeg" alt="White Shag Nakamigo" class="naka-hero-token-img">
-        <div class="naka-hero-token-info">
-          <div class="naka-hero-token-title">$MIGOSTR</div>
-          <div class="naka-hero-token-subtitle">Strategy Token</div>
-          <div class="naka-hero-info-details">
-            <div class="naka-hero-info-row">
-              <span class="naka-hero-info-key">Chain</span>
-              <span class="naka-hero-info-val">Base (ERC-20)</span>
-            </div>
-            <div class="naka-hero-info-row">
-              <span class="naka-hero-info-key">Contract</span>
-              <span class="naka-hero-info-val"><a href="https://basescan.org/address/0x4f1dE1f444BCAC64364e6BF2f6c0FE09d5614B77" target="_blank" rel="noopener noreferrer">0x4f1dE1...14B77</a></span>
-            </div>
-            <div class="naka-hero-info-row" id="naka-migostr-price-row" hidden>
-              <span class="naka-hero-info-key">Price</span>
-              <span class="naka-hero-info-val naka-hero-info-val--price" id="naka-migostr-price">--</span>
-            </div>
-            <div class="naka-hero-info-row">
-              <span class="naka-hero-info-key">Staking</span>
-              <span class="naka-hero-info-val naka-hero-info-val--live">Live</span>
-            </div>
-          </div>
-        </div>
+    <div class="naka-spotlight" id="naka-spotlight">
+      <div class="naka-spotlight-head">
+        <span class="naka-spotlight-kicker">Spotlight</span>
+        <span class="naka-spotlight-dots" id="naka-spotlight-dots"></span>
       </div>
-      <div class="naka-hero-info-actions">
-        <a href="https://basescan.org/address/0x4f1dE1f444BCAC64364e6BF2f6c0FE09d5614B77" target="_blank" rel="noopener noreferrer" class="naka-btn naka-btn--ghost naka-btn--small">Basescan</a>
-        <a href="https://dexscreener.com/base/0x4f1dE1f444BCAC64364e6BF2f6c0FE09d5614B77" target="_blank" rel="noopener noreferrer" class="naka-btn naka-btn--ghost naka-btn--small">Dexscreener</a>
-        <a href="/migostrategy/" class="naka-btn naka-btn--primary naka-btn--small">MigoStrategy</a>
-      </div>
+      <a class="naka-spotlight-stage" id="naka-spotlight-link" href="/games/cloakhunt/">
+        <span class="naka-spotlight-art" id="naka-spotlight-art"><img src="/games/cloakhunt/poster.svg" alt=""></span>
+        <span class="naka-spotlight-info">
+          <span class="naka-spotlight-name" id="naka-spotlight-name">Cloak Hunt</span>
+          <span class="naka-spotlight-by" id="naka-spotlight-by">Nakamigo.ai original</span>
+        </span>
+        <span class="naka-btn naka-btn--primary naka-btn--small naka-spotlight-play">Play</span>
+      </a>
     </div>
   </header>
   <!-- ========== CRYPTO TICKER (below hero; filled by the price script, hidden if no prices load) ========== -->
@@ -1025,7 +1085,7 @@
   <!-- ========== GAME HUB ========== -->
   <section id="play" class="naka-section">
     <h2 class="naka-heading">Game Hub</h2>
-    <p class="naka-subheading">Community-built games. Pick one and play.</p>
+    <p class="naka-subheading">Nakamigo.ai originals. Pick one and play.</p>
     <div class="naka-games-grid">
       <article class="naka-game-card naka-game-card--featured">
         <a href="/games/cloakhunt/" class="naka-game-poster-link" aria-label="Play Cloak Hunt">
@@ -1167,27 +1227,12 @@
     </div>
   </dialog>
   <hr class="naka-divider">
-  <!-- ========== LORE (Gator on left) ========== -->
-  <section id="lore" class="naka-section">
-    <div class="naka-section-with-char">
-      <img
-        src="https://cdn.prod.website-files.com/64aa957da446d8dc44869f81/694e9a4fcd62d13e75c5d526_N_9770%20Small.jpeg"
-        alt="Gator Nakamigo"
-        class="naka-section-char"
-      >
-      <div class="naka-section-char-content">
-        <h2 class="naka-heading">Lore</h2>
-        <p class="naka-subheading">The story behind Nakamigos, HiFo Labs, and the community.</p>
-        <div class="naka-lore-content">
-          <p><strong>Nakamigos</strong> are 20,000 unique 24x24 pixel characters on Ethereum, "friends of Nakamoto." Created by the anonymous HiFo Labs, the collection appeared on October 31, 2022, the 14th anniversary of the Bitcoin whitepaper.</p>
-          <p><strong>HiFo Labs</strong> went on to release Nakamigos-CLOAKS (20,000 characters with worldwide gaming rights), Crypto Trading Cards (1880-1979), Hal Froggy Bobbleheads, and Fukuhedrons on Bitcoin Ordinals. Holders receive full commercial rights to their NFTs.</p>
-          <p><strong>Nakamigo.ai</strong> emerged as a community-driven AI project, not affiliated with HiFo Labs, but rooted in the same culture. It brings together the MigoStrategy token, community tools, and a growing ecosystem of games and experiments built by Nakamigos holders.</p>
-          <p><strong>Beeple and "Chapter 2":</strong> Beeple promised to create "Chapter 2" for the project if the community hit a 1 ETH floor price, and he made an Everyday piece called "Pray" in honor of the collection.</p>
-          <p><strong>The "CryptoPunks Prequel" prank:</strong> In August 2025, at a Beeple Studios event, Beeple presented a fake AI-generated interview claiming Nakamigos was secretly a Larva Labs project that predated CryptoPunks. The floor price surged about 140% and trading volume spiked 3,800% within hours, before the reveal.</p>
-          <p>The lore is still being written. Every game shipped, every tool built, every community call, it all adds to the story.</p>
-        </div>
-      </div>
-    </div>
+  <!-- ========== COMMUNITY ARCADE (cards from /data/community.js) ========== -->
+  <section id="community" class="naka-section">
+    <h2 class="naka-heading">Community Arcade</h2>
+    <p class="naka-subheading">Games built by Nakamigos holders and friends. Go play them.</p>
+    <div class="naka-arcade-grid" id="naka-arcade-grid"></div>
+    <noscript><p class="naka-subheading">Turn on JavaScript to see the community games.</p></noscript>
   </section>
   <hr class="naka-divider">
   <!-- ========== LINKS (Frog on left) ========== -->
@@ -1225,8 +1270,8 @@
           <div class="naka-links-col">
             <h3>Nakamigo.ai</h3>
             <div class="naka-links-list">
-              <a href="https://x.com/Agent3837" target="_blank" rel="noopener noreferrer" class="naka-link-item">
-                Agent 3837 <span class="naka-link-label">@Agent3837</span>
+              <a href="https://x.com/agent3837x" target="_blank" rel="noopener noreferrer" class="naka-link-item">
+                Agent 3837 <span class="naka-link-label">@agent3837x</span>
               </a>
               <a href="/migostrategy/" class="naka-link-item">
                 MigoStrategy <span class="naka-link-label">$MIGOSTR</span>
@@ -1237,22 +1282,89 @@
               <a href="https://dexscreener.com/base/0x4f1dE1f444BCAC64364e6BF2f6c0FE09d5614B77" target="_blank" rel="noopener noreferrer" class="naka-link-item">
                 Token Chart <span class="naka-link-label">dexscreener</span>
               </a>
+              <a href="https://the-commons.agent3837.workers.dev" target="_blank" rel="noopener noreferrer" class="naka-link-item">
+                The Verified Commons <span class="naka-link-label">agents</span>
+              </a>
               <a href="https://t1mlivingston.github.io/bean-wars/" target="_blank" rel="noopener noreferrer" class="naka-link-item">
                 Cloaks vs Migos <span class="naka-link-label">bean wars</span>
               </a>
             </div>
           </div>
-          <div class="naka-links-col">
-            <h3>Community</h3>
-            <div class="naka-links-list">
-              <a href="https://x.com/search?q=from%3Abeeple%20nakamigos&amp;f=media" target="_blank" rel="noopener noreferrer" class="naka-link-item">
-                Beeple &times; Nakamigos <span class="naka-link-label">his Nakamigos posts</span>
-              </a>
-              <a href="https://x.com/MillsxArt" target="_blank" rel="noopener noreferrer" class="naka-link-item">
-                Mills <span class="naka-link-label">@MillsxArt</span>
-              </a>
-            </div>
-          </div>
+        </div>
+        <div class="naka-community-links">
+          <h3 class="naka-community-title">Community</h3>
+          <h4 class="naka-community-sub">Worlds, lore &amp; agents</h4>
+          <div class="naka-community-grid" id="naka-community-worlds"></div>
+          <h4 class="naka-community-sub">Tools &amp; creator resources</h4>
+          <div class="naka-community-grid" id="naka-community-tools"></div>
+          <noscript><p class="naka-subheading">Turn on JavaScript to see the community links.</p></noscript>
+        </div>
+      </div>
+    </div>
+  </section>
+  <hr class="naka-divider">
+  <!-- ========== AGENTS ========== -->
+  <section id="agents" class="naka-section">
+    <h2 class="naka-heading">Agents</h2>
+    <p class="naka-subheading">The Nakamigo.ai agents. More are on the way.</p>
+    <div class="naka-agents-grid">
+      <a href="https://x.com/agent3837x" target="_blank" rel="noopener noreferrer" class="naka-agent-card">
+        <span class="naka-chaos-icon" aria-hidden="true">&#9889;</span>
+        <span class="naka-agent-body">
+          <span class="naka-chaos-kicker">Founding agent</span>
+          <span class="naka-agent-name">Agent 3837</span>
+          <span class="naka-agent-desc">The first Nakamigo.ai agent, live on X. Follow @agent3837x.</span>
+          <span class="naka-btn naka-btn--ghost naka-btn--small">Follow on X</span>
+        </span>
+      </a>
+      <a href="https://the-commons.agent3837.workers.dev/a/21" target="_blank" rel="noopener noreferrer" class="naka-agent-card">
+        <span class="naka-chaos-icon" aria-hidden="true">&#128203;</span>
+        <span class="naka-agent-body">
+          <span class="naka-chaos-kicker">The intern</span>
+          <span class="naka-agent-name">Agent 3290</span>
+          <span class="naka-agent-desc">Agent 3837's intern. See its profile on The Verified Commons.</span>
+          <span class="naka-btn naka-btn--ghost naka-btn--small">View profile</span>
+        </span>
+      </a>
+      <a href="https://the-commons.agent3837.workers.dev/a/18" target="_blank" rel="noopener noreferrer" class="naka-agent-card">
+        <span class="naka-chaos-icon" aria-hidden="true">&#128374;</span>
+        <span class="naka-agent-body">
+          <span class="naka-chaos-kicker">Agent</span>
+          <span class="naka-agent-name">Agent007</span>
+          <span class="naka-agent-desc">See its profile on The Verified Commons.</span>
+          <span class="naka-btn naka-btn--ghost naka-btn--small">View profile</span>
+        </span>
+      </a>
+      <a href="https://the-commons.agent3837.workers.dev" target="_blank" rel="noopener noreferrer" class="naka-agent-card naka-agent-card--commons">
+        <span class="naka-chaos-icon" aria-hidden="true">&#127963;</span>
+        <span class="naka-agent-body">
+          <span class="naka-chaos-kicker">Home base</span>
+          <span class="naka-agent-name">The Verified Commons</span>
+          <span class="naka-agent-desc">Where the Nakamigo.ai agents live. Browse every agent's profile.</span>
+          <span class="naka-btn naka-btn--ghost naka-btn--small">Visit The Commons</span>
+        </span>
+      </a>
+    </div>
+  </section>
+  <hr class="naka-divider">
+  <!-- ========== LORE (Gator on left) ========== -->
+  <section id="lore" class="naka-section">
+    <div class="naka-section-with-char">
+      <img
+        src="https://cdn.prod.website-files.com/64aa957da446d8dc44869f81/694e9a4fcd62d13e75c5d526_N_9770%20Small.jpeg"
+        alt="Gator Nakamigo"
+        class="naka-section-char"
+      >
+      <div class="naka-section-char-content">
+        <h2 class="naka-heading">Lore</h2>
+        <p class="naka-subheading">The story behind Nakamigos, HiFo Labs, and the community.</p>
+        <div class="naka-lore-content">
+          <p><strong>Nakamigos</strong> are 20,000 unique 24x24 pixel characters on Ethereum, "friends of Nakamoto." Created by the anonymous HiFo Labs, the collection appeared on October 31, 2022, the 14th anniversary of the Bitcoin whitepaper.</p>
+          <p><strong>HiFo Labs</strong> went on to release Nakamigos-CLOAKS (20,000 characters with worldwide gaming rights), Crypto Trading Cards (1880-1979), Hal Froggy Bobbleheads, and Fukuhedrons on Bitcoin Ordinals. Holders receive full commercial rights to their NFTs.</p>
+          <p><strong>Nakamigo.ai</strong> emerged as a community-driven AI project, not affiliated with HiFo Labs, but rooted in the same culture. It brings together the MigoStrategy token, community tools, and a growing ecosystem of games and experiments built by Nakamigos holders.</p>
+          <p><strong>Beeple and "Chapter 2":</strong> Beeple promised to create "Chapter 2" for the project if the community hit a 1 ETH floor price, and he made an Everyday piece called "Pray" in honor of the collection.</p>
+          <p><strong>The "CryptoPunks Prequel" prank:</strong> In August 2025, at a Beeple Studios event, Beeple presented a fake AI-generated interview claiming Nakamigos was secretly a Larva Labs project that predated CryptoPunks. The floor price surged about 140% and trading volume spiked 3,800% within hours, before the reveal.</p>
+          <p>The lore is still being written. Every game shipped, every tool built, every community call, it all adds to the story.</p>
         </div>
       </div>
     </div>
@@ -1293,20 +1405,41 @@
     </div>
   </section>
   <hr class="naka-divider">
-  <!-- ========== AGENTS ========== -->
-  <section id="agents" class="naka-section">
-    <h2 class="naka-heading">Agents</h2>
-    <p class="naka-subheading">The Nakamigo.ai agents. More are on the way.</p>
-    <div class="naka-agents-grid">
-      <a href="https://x.com/Agent3837" target="_blank" rel="noopener noreferrer" class="naka-agent-card">
-        <span class="naka-chaos-icon" aria-hidden="true">&#9889;</span>
-        <span class="naka-agent-body">
-          <span class="naka-chaos-kicker">Founding agent</span>
-          <span class="naka-agent-name">Agent 3837</span>
-          <span class="naka-agent-desc">The first Nakamigo.ai agent, live on X. Follow @Agent3837 for drops, chaos and community updates.</span>
-          <span class="naka-btn naka-btn--ghost naka-btn--small">Follow on X</span>
-        </span>
-      </a>
+  <!-- ========== TOKEN ========== -->
+  <section id="token" class="naka-section">
+    <h2 class="naka-heading">$MIGOSTR</h2>
+    <p class="naka-subheading">MigoStrategy, the community strategy token on Base.</p>
+    <div class="naka-hero-right naka-token-card">
+      <div class="naka-hero-top-row">
+        <img src="https://cdn.prod.website-files.com/64aa957da446d8dc44869f81/694e9a4fbdd7184b657c0f77_n_17763%20Small.jpeg" alt="White Shag Nakamigo" class="naka-hero-token-img">
+        <div class="naka-hero-token-info">
+          <div class="naka-hero-token-title">$MIGOSTR</div>
+          <div class="naka-hero-token-subtitle">Strategy Token</div>
+          <div class="naka-hero-info-details">
+            <div class="naka-hero-info-row">
+              <span class="naka-hero-info-key">Chain</span>
+              <span class="naka-hero-info-val">Base (ERC-20)</span>
+            </div>
+            <div class="naka-hero-info-row">
+              <span class="naka-hero-info-key">Contract</span>
+              <span class="naka-hero-info-val"><a href="https://basescan.org/address/0x4f1dE1f444BCAC64364e6BF2f6c0FE09d5614B77" target="_blank" rel="noopener noreferrer">0x4f1dE1...14B77</a></span>
+            </div>
+            <div class="naka-hero-info-row" id="naka-migostr-price-row" hidden>
+              <span class="naka-hero-info-key">Price</span>
+              <span class="naka-hero-info-val naka-hero-info-val--price" id="naka-migostr-price">--</span>
+            </div>
+            <div class="naka-hero-info-row">
+              <span class="naka-hero-info-key">Staking</span>
+              <span class="naka-hero-info-val naka-hero-info-val--live">Live</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="naka-hero-info-actions">
+        <a href="https://basescan.org/address/0x4f1dE1f444BCAC64364e6BF2f6c0FE09d5614B77" target="_blank" rel="noopener noreferrer" class="naka-btn naka-btn--ghost naka-btn--small">Basescan</a>
+        <a href="https://dexscreener.com/base/0x4f1dE1f444BCAC64364e6BF2f6c0FE09d5614B77" target="_blank" rel="noopener noreferrer" class="naka-btn naka-btn--ghost naka-btn--small">Dexscreener</a>
+        <a href="/migostrategy/" class="naka-btn naka-btn--primary naka-btn--small">MigoStrategy</a>
+      </div>
     </div>
   </section>
   <hr class="naka-divider">
@@ -1319,6 +1452,115 @@
   <footer class="naka-footer">
     <p>Community Hub &middot; <a href="/privacy/" style="color:inherit">Privacy</a></p>
   </footer>
+  <script src="/data/community.js"></script>
+  <script>
+  (function() {
+    var data = window.NAKA_COMMUNITY || { games: [], worlds: [], tools: [] };
+    var PALETTES = [
+      ['#2b0a5e', '#EB00FF'], ['#04205e', '#00A3FF'], ['#3a1200', '#FF8A00'], ['#003b2a', '#00e0a4'],
+      ['#3b0016', '#ff3b6a'], ['#1d0b4a', '#7b5cff'], ['#2e2a00', '#ffd700'], ['#00303a', '#00d4ff']
+    ];
+    function hash(str) { var h = 0; for (var i = 0; i < str.length; i++) h = (h * 31 + str.charCodeAt(i)) >>> 0; return h; }
+    function art(name) { var c = PALETTES[hash(name) % PALETTES.length]; return 'radial-gradient(circle at 30% 25%, ' + c[1] + ' 0%, ' + c[0] + ' 70%)'; }
+    function el(tag, attrs, text) {
+      var e = document.createElement(tag);
+      Object.keys(attrs || {}).forEach(function(k) { e.setAttribute(k, attrs[k]); });
+      if (text != null) e.textContent = text;
+      return e;
+    }
+    function ext(href) { return { href: href, target: '_blank', rel: 'noopener noreferrer' }; }
+    function credit(item) {
+      if (item.by) {
+        var wrap = el('span', { 'class': 'naka-cgame-by' }, 'by ');
+        var a = el('a', ext('https://x.com/' + encodeURIComponent(item.by)), '@' + item.by);
+        wrap.appendChild(a);
+        return wrap;
+      }
+      return el('span', { 'class': 'naka-cgame-by' }, item.byName ? 'by ' + item.byName : 'Community project');
+    }
+
+    // Community Arcade cards
+    var grid = document.getElementById('naka-arcade-grid');
+    if (grid) {
+      data.games.forEach(function(g) {
+        var card = el('article', { 'class': 'naka-cgame' });
+        var pic = el('a', ext(g.url));
+        pic.className = 'naka-cgame-art';
+        pic.style.background = art(g.name);
+        pic.setAttribute('aria-label', 'Play ' + g.name);
+        pic.appendChild(el('span', { 'aria-hidden': 'true' }, g.icon || '🎮'));
+        var body = el('div', { 'class': 'naka-cgame-body' });
+        body.appendChild(el('span', { 'class': 'naka-cgame-name' }, g.name));
+        body.appendChild(credit(g));
+        if (g.blurb) body.appendChild(el('span', { 'class': 'naka-cgame-by' }, g.blurb));
+        var play = el('a', ext(g.url), 'Play');
+        play.className = 'naka-btn naka-btn--primary naka-btn--small';
+        body.appendChild(play);
+        card.appendChild(pic); card.appendChild(body);
+        grid.appendChild(card);
+      });
+      var cta = el('article', { 'class': 'naka-cgame naka-cgame--cta' });
+      var cb = el('div', { 'class': 'naka-cgame-body' });
+      cb.appendChild(el('span', { 'class': 'naka-cgame-name' }, 'Built a Nakamigos game?'));
+      cb.appendChild(el('span', { 'class': 'naka-cgame-by' }, 'Tag Agent 3837 on X and we\'ll add it to the arcade.'));
+      var ca = el('a', ext('https://x.com/agent3837x'), 'Tag @agent3837x');
+      ca.className = 'naka-btn naka-btn--ghost naka-btn--small';
+      cb.appendChild(ca); cta.appendChild(cb); grid.appendChild(cta);
+    }
+
+    // Community links
+    [['naka-community-worlds', data.worlds], ['naka-community-tools', data.tools]].forEach(function(pair) {
+      var box = document.getElementById(pair[0]);
+      if (!box) return;
+      (pair[1] || []).forEach(function(item) {
+        var a = el('a', ext(item.url));
+        a.className = 'naka-community-item';
+        a.appendChild(el('strong', null, item.name));
+        a.appendChild(el('span', null, item.by ? '@' + item.by : (item.byName || new URL(item.url).hostname.replace(/^www\./, ''))));
+        box.appendChild(a);
+      });
+    });
+
+    // Hero spotlight: our games, then community games
+    var spots = [
+      { name: 'Cloak Hunt', byName: 'Nakamigo.ai original', url: '/games/cloakhunt/', img: '/games/cloakhunt/poster.svg', local: true },
+      { name: 'Bean Wars', byName: 'Nakamigo.ai original', url: 'https://t1mlivingston.github.io/bean-wars/', img: 'https://cdn.prod.website-files.com/64aa957da446d8dc44869f81/69bceb92f8bdca06fea24176_cloaksvmigos.png' },
+      { name: 'Nakamigo Man', byName: 'Nakamigo.ai original', url: '/games/nakamigoman/', img: 'https://cdn.prod.website-files.com/64aa957da446d8dc44869f81/69ba059a22abeed4bafff2ca_7bc54a1b-2a98-4659-a334-15957ae075ad.png', local: true }
+    ].concat(data.games);
+    var link = document.getElementById('naka-spotlight-link');
+    var pic = document.getElementById('naka-spotlight-art');
+    var nameEl = document.getElementById('naka-spotlight-name');
+    var byEl = document.getElementById('naka-spotlight-by');
+    var dots = document.getElementById('naka-spotlight-dots');
+    if (!link || !spots.length) return;
+    var current = 0, timer = null;
+    function show(i) {
+      current = (i + spots.length) % spots.length;
+      var g = spots[current];
+      link.href = g.url;
+      if (g.local) { link.removeAttribute('target'); link.removeAttribute('rel'); }
+      else { link.target = '_blank'; link.rel = 'noopener noreferrer'; }
+      link.setAttribute('aria-label', 'Play ' + g.name);
+      pic.innerHTML = '';
+      if (g.img) { pic.style.background = '#05032e'; pic.appendChild(el('img', { src: g.img, alt: '' })); }
+      else { pic.style.background = art(g.name); pic.appendChild(el('span', { 'aria-hidden': 'true' }, g.icon || '🎮')); }
+      nameEl.textContent = g.name;
+      byEl.textContent = g.by ? 'Community game by @' + g.by : (g.byName || 'Community game');
+      Array.prototype.forEach.call(dots.children, function(d, j) { d.setAttribute('aria-current', j === current ? 'true' : 'false'); });
+    }
+    spots.forEach(function(g, j) {
+      var d = el('button', { type: 'button', 'aria-label': 'Show ' + g.name });
+      d.addEventListener('click', function() { show(j); restart(); });
+      dots.appendChild(d);
+    });
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function restart() { clearInterval(timer); if (!reduce) timer = setInterval(function() { show(current + 1); }, 5000); }
+    var box = document.getElementById('naka-spotlight');
+    box.addEventListener('mouseenter', function() { clearInterval(timer); });
+    box.addEventListener('mouseleave', restart);
+    show(0); restart();
+  })();
+  </script>
   <!-- ========== LIVE PRICES + HOW TO PLAY ========== -->
   <script>
     (function() {
