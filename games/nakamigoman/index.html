@@ -163,6 +163,33 @@
     .lb-close-btn:hover { color: #e8e4d4; border-color: rgba(255,255,255,0.3); }
 
     /* Desktop: widen the page and scale up the menus instead of a phone-width column */
+    /* Desktop: How to Play and top scores beside the game */
+    .nm-side { display: none; }
+    @media (min-width: 1100px) and (pointer: fine) {
+      body.is-desktop.nm-has-room .nm-side {
+        display: block; position: fixed; top: 50%; transform: translateY(-50%); z-index: 2; width: 260px;
+        background: rgba(10, 12, 30, 0.92); border: 1px solid rgba(255, 215, 0, 0.18); border-radius: 14px;
+        padding: 18px; color: #c9c6b8; font-family: 'Inter', system-ui, sans-serif; font-size: 13.5px; line-height: 1.5;
+        box-shadow: 0 12px 36px rgba(0, 0, 0, 0.5);
+      }
+      body.is-desktop.nm-has-room .nm-side--left { left: calc(50% - var(--nm-half, 300px) - 290px); }
+      body.is-desktop.nm-has-room .nm-side--right { right: calc(50% - var(--nm-half, 300px) - 290px); }
+      .nm-side h2 { font-family: 'Silkscreen', cursive; font-size: 0.85rem; letter-spacing: 2px; color: #FFD700; margin: 0 0 12px; }
+      .nm-side h3 { font-family: 'Silkscreen', cursive; font-size: 0.72rem; letter-spacing: 1px; color: #e8e4d4; margin: 14px 0 6px; }
+      .nm-side ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; }
+      .nm-side p { margin: 0 0 8px; }
+      .nm-side kbd { display: inline-block; min-width: 20px; padding: 1px 5px; margin-right: 2px; border-radius: 4px; border: 1px solid rgba(255, 215, 0, 0.35); background: rgba(255, 215, 0, 0.06); font: 600 11px/1.5 ui-monospace, Menlo, monospace; text-align: center; color: #fff3c4; }
+      .nm-side-link { display: inline-block; margin-top: 14px; color: #FFD700; text-decoration: none; font-weight: 600; }
+      .nm-side-link:hover { text-decoration: underline; }
+      .nm-side-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 5px; counter-reset: nm; }
+      .nm-side-list li { display: grid; grid-template-columns: 22px 1fr auto; gap: 8px; align-items: center; padding: 6px 9px; border-radius: 8px; background: rgba(255, 255, 255, 0.04); }
+      .nm-side-list li::before { counter-increment: nm; content: counter(nm); color: #FFD700; font-weight: 700; text-align: center; }
+      .nm-side-list li.nm-side-empty { display: block; background: none; padding: 2px 0; }
+      .nm-side-list li.nm-side-empty::before { content: none; }
+      .nm-side-list .n { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #e8e4d4; }
+      .nm-side-list .s { font-weight: 700; font-variant-numeric: tabular-nums; color: #fff; }
+      .nm-side-note { font-size: 11.5px; color: #8a8775; margin-top: 10px !important; }
+    }
     body.is-desktop .main-wrapper { max-width: none; }
     body.is-desktop .intro-screen { max-width: 440px; zoom: 1.3; }
     body.is-desktop .game-screen { margin: 0 auto; }
@@ -182,6 +209,24 @@
     <div class="bg-grid-vignette"></div>
   </div>
 
+  <aside class="nm-side nm-side--left" aria-label="How to play">
+    <h2>How to Play</h2>
+    <p class="nm-keys"><kbd>&larr;</kbd><kbd>&uarr;</kbd><kbd>&darr;</kbd><kbd>&rarr;</kbd> or <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> move</p>
+    <p class="nm-keys"><kbd>P</kbd> or <kbd>Esc</kbd> pause</p>
+    <h3>Points</h3>
+    <ul>
+      <li>Dots: 10, 30, 75, 150 or 300 by color tier</li>
+      <li>Breakfast power-ups: bonus points or a 1-UP</li>
+      <li>Grab Bitcoin, then chase the Cloaks for 200 each</li>
+      <li>Clear every color at every dot: +5,000</li>
+    </ul>
+    <a class="nm-side-link" href="/">More games at Nakamigo.ai &rarr;</a>
+  </aside>
+  <aside class="nm-side nm-side--right" aria-label="Top scores">
+    <h2 id="nmSideTitle">Top Scores</h2>
+    <ol class="nm-side-list" id="nmSideList"><li class="nm-side-empty">Loading&hellip;</li></ol>
+    <p class="nm-side-note" id="nmSideNote"></p>
+  </aside>
   <div class="main-wrapper">
 
     <div class="intro-screen" id="introScreen">
@@ -381,8 +426,8 @@
     // Screen nav
     var introScreen = document.getElementById('introScreen');
     var gameScreen = document.getElementById('gameScreen');
-    function showIntro() { gameRunning = false; stopBgMusic(); gameScreen.classList.add('hidden'); introScreen.classList.remove('hidden'); }
-    function showGame() { initAudio(); introScreen.classList.add('hidden'); gameScreen.classList.remove('hidden'); startGame(); }
+    function showIntro() { gameRunning = false; stopBgMusic(); gameScreen.classList.add('hidden'); introScreen.classList.remove('hidden'); placeSides(); }
+    function showGame() { initAudio(); introScreen.classList.add('hidden'); gameScreen.classList.remove('hidden'); startGame(); placeSides(); }
     document.getElementById('playBtn').addEventListener('click', showGame);
     document.getElementById('backToMenuBtn').addEventListener('click', showIntro);
     document.getElementById('backToIntroBtn').addEventListener('click', showIntro);
@@ -1570,6 +1615,37 @@
     var MAX_TRAIL = 8;
 
     document.getElementById('restartBtn').addEventListener('click', startGame);
+    // ---- Desktop side panels ----
+    function placeSides() {
+      var vis = gameScreen.classList.contains('hidden') ? introScreen : gameScreen;
+      var w = vis.getBoundingClientRect().width || 440;
+      document.body.style.setProperty('--nm-half', Math.round(w / 2) + 'px');
+      document.body.classList.toggle('nm-has-room', window.innerWidth >= w + 2 * 290 + 20);
+    }
+    function escSide(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function(c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+    function fillSide(rows, title, note) {
+      document.getElementById('nmSideTitle').textContent = title;
+      document.getElementById('nmSideNote').textContent = note;
+      var best = {};
+      rows.forEach(function(r) { var k = String(r.name || '').toLowerCase(); if (k && (!best[k] || r.score > best[k].score)) best[k] = r; });
+      var top = Object.keys(best).map(function(k) { return best[k]; }).sort(function(a, b) { return b.score - a.score; }).slice(0, 10);
+      document.getElementById('nmSideList').innerHTML = top.length
+        ? top.map(function(r) { return '<li><span class="n">' + escSide(r.name) + '</span><span class="s">' + Number(r.score).toLocaleString() + '</span></li>'; }).join('')
+        : '<li class="nm-side-empty">No scores yet. Be the first!</li>';
+    }
+    function refreshSide() {
+      if (!LEADERBOARD_API) { fillSide(getLocalLeaderboard(), 'Your Top Scores', 'Saved on this device.'); return; }
+      fetch(LEADERBOARD_API + '?action=getScores&game=nakamigoman&limit=10&period=all')
+        .then(function(r) { return r.json(); })
+        .then(function(d) { if (!d || !d.success) throw new Error('bad'); fillSide(d.scores || [], 'Top Scores', 'All-time, best per player.'); })
+        .catch(function() { fillSide(getLocalLeaderboard(), 'Your Top Scores', 'Saved on this device.'); });
+    }
+    window.addEventListener('resize', placeSides);
+    new MutationObserver(function() { if (!overlayGameOver.classList.contains('hidden')) setTimeout(refreshSide, 1500); })
+      .observe(overlayGameOver, { attributes: true, attributeFilter: ['class'] });
+    placeSides();
+    refreshSide();
+
     document.getElementById('resumeBtn').addEventListener('click', togglePause);
 
     // Remove winOverlay nextLevel since levels auto-advance now
