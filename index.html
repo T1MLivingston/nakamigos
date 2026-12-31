@@ -3,8 +3,23 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Nakamigos Community Hub</title>
-  <meta name="description" content="Explore the Nakamigos community hub. Play Cloak Hunt, Bean Wars, Nakamigo Man, Jeopardy and NakaNoggin, learn about the $MIGOSTR strategy token, and discover the lore.">
+  <title>Nakamigo.ai Community Hub</title>
+  <meta name="description" content="Nakamigo.ai is an independent community hub for Nakamigos fans. Play Cloak Hunt, Bean Wars, Nakamigo Man and games from the community, meet the agents, and dig into the lore.">
+  <link rel="canonical" href="https://nakamigo.ai/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Nakamigo.ai">
+  <meta property="og:url" content="https://nakamigo.ai/">
+  <meta property="og:title" content="Nakamigo.ai Community Hub">
+  <meta property="og:description" content="Arcade games, community-built games, the agents and the lore, all in one place. An independent community project, not affiliated with HiFo Labs.">
+  <meta property="og:image" content="https://nakamigo.ai/images/og-banner.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Nakamigo.ai Community Hub: games, agents and lore">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Nakamigo.ai Community Hub">
+  <meta name="twitter:description" content="Arcade games, community-built games, the agents and the lore, all in one place.">
+  <meta name="twitter:image" content="https://nakamigo.ai/images/og-banner.jpg">
+  <meta name="twitter:image:alt" content="Nakamigo.ai Community Hub: games, agents and lore">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Inter:wght@400;500;600;700&family=VT323&display=swap" rel="stylesheet">
@@ -203,6 +218,10 @@
       color: #9498c4;
       max-width: 480px;
       line-height: 1.75;
+    }
+    .naka-hero-left .naka-hero-disclaimer {
+      font-family: 'VT323', monospace; font-size: 1.05rem; letter-spacing: 0.5px; color: #6f73a8;
+      line-height: 1.4; margin-top: 12px;
     }
     .naka-hero-right {
       background: linear-gradient(160deg, rgba(12, 8, 64, 0.9) 0%, rgba(4, 2, 48, 0.95) 100%);
@@ -860,6 +879,8 @@
       background: radial-gradient(circle at 35% 30%, #ff4b6a, #6b0f8a);
       box-shadow: 0 0 18px rgba(255, 75, 106, 0.45);
     }
+    .naka-chaos-icon--logo { background: #05050f; overflow: hidden; box-shadow: 0 0 18px rgba(255, 120, 90, 0.35); }
+    .naka-chaos-icon--logo img { width: 100%; height: 100%; object-fit: cover; }
     .naka-chaos-icon--id { font-size: 0.62rem; letter-spacing: 0.5px; }
     .naka-chaos-text { display: flex; flex-direction: column; gap: 2px; }
     .naka-chaos-kicker {
@@ -1055,8 +1076,9 @@
   <!-- ========== HERO (Community Hub + Agent 3837 left, game spotlight right) ========== -->
   <header class="naka-hero">
     <div class="naka-hero-left">
-      <h1>Community Hub</h1>
+      <h1>Nakamigo.ai Community Hub</h1>
       <p>Games, tools and stories built by the Nakamigos community, plus the agents and the $MIGOSTR token that tie it all together.</p>
+      <p class="naka-hero-disclaimer">Independent community project, not affiliated with HiFo Labs.</p>
       <a href="https://x.com/agent3837x" target="_blank" rel="noopener noreferrer" class="naka-chaos-card">
         <span class="naka-chaos-icon naka-chaos-icon--id" aria-hidden="true">3837</span>
         <span class="naka-chaos-text">
@@ -1109,7 +1131,7 @@
         </div>
       </article>
       <article class="naka-game-card">
-        <a href="https://t1mlivingston.github.io/bean-wars/" target="_blank" rel="noopener noreferrer" class="naka-game-poster-link" aria-label="Play Bean Wars">
+        <a href="/games/beanwars/" class="naka-game-poster-link" aria-label="Play Bean Wars">
           <img src="https://cdn.prod.website-files.com/64aa957da446d8dc44869f81/69bceb92f8bdca06fea24176_cloaksvmigos.png" alt="Bean Wars - Cloaks vs Migos" class="naka-game-poster">
         </a>
         <div class="naka-game-body">
@@ -1117,7 +1139,7 @@
           <p>Cloaks vs Migos battle arena. Choose a side and survive.</p>
         </div>
         <div class="naka-game-actions">
-          <a href="https://t1mlivingston.github.io/bean-wars/" target="_blank" rel="noopener noreferrer" class="naka-btn naka-btn--primary naka-btn--small">Play</a>
+          <a href="/games/beanwars/" class="naka-btn naka-btn--primary naka-btn--small">Play</a>
           <button type="button" class="naka-btn naka-btn--ghost naka-btn--small" data-howto="beanwars">How to Play</button>
         </div>
       </article>
@@ -1188,7 +1210,7 @@
     </ul>
     <div class="naka-howto-actions">
       <button type="button" class="naka-btn naka-btn--ghost naka-btn--small" data-howto-close>Close</button>
-      <a href="https://t1mlivingston.github.io/bean-wars/" target="_blank" rel="noopener noreferrer" class="naka-btn naka-btn--primary naka-btn--small">Play Bean Wars</a>
+      <a href="/games/beanwars/" class="naka-btn naka-btn--primary naka-btn--small">Play Bean Wars</a>
     </div>
   </dialog>
   <dialog class="naka-howto" id="howto-nakamigoman" aria-labelledby="howto-nakamigoman-title">
@@ -1292,7 +1314,7 @@
               <a href="https://the-commons.agent3837.workers.dev" target="_blank" rel="noopener noreferrer" class="naka-link-item">
                 The Verified Commons <span class="naka-link-label">agents</span>
               </a>
-              <a href="https://t1mlivingston.github.io/bean-wars/" target="_blank" rel="noopener noreferrer" class="naka-link-item">
+              <a href="/games/beanwars/" class="naka-link-item">
                 Cloaks vs Migos <span class="naka-link-label">bean wars</span>
               </a>
             </div>
@@ -1343,7 +1365,7 @@
         </span>
       </a>
       <a href="https://the-commons.agent3837.workers.dev" target="_blank" rel="noopener noreferrer" class="naka-agent-card naka-agent-card--commons">
-        <span class="naka-chaos-icon naka-chaos-icon--id" aria-hidden="true">VC</span>
+        <span class="naka-chaos-icon naka-chaos-icon--logo" aria-hidden="true"><img src="/images/agents/verified-commons.png" alt=""></span>
         <span class="naka-agent-body">
           <span class="naka-chaos-kicker">Home base</span>
           <span class="naka-agent-name">The Verified Commons</span>
@@ -1457,7 +1479,7 @@
   </section>
   <!-- ========== FOOTER ========== -->
   <footer class="naka-footer">
-    <p>Community Hub &middot; <a href="/privacy/" style="color:inherit">Privacy</a></p>
+    <p>Nakamigo.ai Community Hub &middot; <a href="/privacy/" style="color:inherit">Privacy</a></p>
   </footer>
   <script src="/data/community.js"></script>
   <script>
@@ -1532,7 +1554,7 @@
     // Hero spotlight: our games, then community games
     var spots = [
       { name: 'Cloak Hunt', byName: 'Nakamigo.ai original', url: '/games/cloakhunt/', img: '/games/cloakhunt/poster.svg', local: true },
-      { name: 'Bean Wars', byName: 'Nakamigo.ai original', url: 'https://t1mlivingston.github.io/bean-wars/', img: 'https://cdn.prod.website-files.com/64aa957da446d8dc44869f81/69bceb92f8bdca06fea24176_cloaksvmigos.png' },
+      { name: 'Bean Wars', byName: 'Nakamigo.ai original', url: '/games/beanwars/', local: true, img: 'https://cdn.prod.website-files.com/64aa957da446d8dc44869f81/69bceb92f8bdca06fea24176_cloaksvmigos.png' },
       { name: 'Nakamigo Man', byName: 'Nakamigo.ai original', url: '/games/nakamigoman/', img: 'https://cdn.prod.website-files.com/64aa957da446d8dc44869f81/69ba059a22abeed4bafff2ca_7bc54a1b-2a98-4659-a334-15957ae075ad.png', local: true }
     ].concat(data.games);
     var link = document.getElementById('naka-spotlight-link');

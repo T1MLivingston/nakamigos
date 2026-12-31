@@ -21,7 +21,9 @@ window.NAKA_COMMUNITY = {
     { name: 'Clanfall', by: 'internethokage', url: 'https://clanfall.nakapath.com/join.html', img: '/images/community/clanfall.webp' },
     { name: 'Taximigo', by: 'internethokage', url: 'https://taximigo.app/', img: '/images/community/taximigo.webp' },
     { name: 'RUN CLOAKS RUN', by: '0xWalmark', url: 'https://runcloaksrun.netlify.app', img: '/images/community/run-cloaks-run.webp' },
-    { name: 'FUD Crush', by: 'Aichehuehnchen', url: 'https://ai-chehuehnchen.github.io/fud-crush/', img: '/images/community/fud-crush.webp' }
+    { name: 'FUD Crush', by: 'Aichehuehnchen', url: 'https://ai-chehuehnchen.github.io/fud-crush/', img: '/images/community/fud-crush.webp' },
+    { name: 'Escape the FUD', by: 'Aichehuehnchen', url: 'https://claude.ai/artifact/RsHihKgwi2C2vrc2ZsMesn', img: '/images/community/escape-the-fud.webp' },
+    { name: 'VZero Arcade', blurb: '333, Last CLOAK Standing, YER OUT, SWARM and more', url: 'https://www.vzeroarcade.com/', img: '/images/community/vzero-arcade.webp' }
   ],
   worlds: [
     { name: 'Nakamigoverse', by: 'pepsimigo', url: 'https://nakamigoverse.com' },
@@ -41,7 +43,7 @@ window.NAKA_COMMUNITY = {
     { name: 'NakaMEMEgo', by: 'sharkzilla_eth', url: 'https://nakamemego.com' },
     { name: 'Find Your Perfect PFP', by: 'SeidelBond', url: 'https://funj-dvp.web.app/home' },
     { name: 'GM Cup generator', byName: 'Saved Souls', url: 'https://nakamigos-gm-gen.vercel.app' },
-    { name: 'Nakamigos Playground', url: 'https://lxl.cn/nakamigos/playground/' },
+    { name: 'Nakamigos Playground', by: 'linxinglu', url: 'https://lxl.cn/nakamigos/playground/' },
     { name: 'Voxel Lab', byName: 'VZero Arcade', url: 'https://vzeroarcade.github.io/NAKAMIGOS-CLOAKS-VOXEL-LAB/' },
     { name: 'HiFo Hub', url: 'https://www.hifohub.com/' }
   ]
