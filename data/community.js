@@ -27,7 +27,7 @@ window.NAKA_COMMUNITY = {
   ],
   worlds: [
     { name: 'Nakamigoverse', by: 'pepsimigo', url: 'https://nakamigoverse.com', blurb: "Explore 20,000 Nakamigos grouped by the traits they share.", img: '/images/community/nakamigoverse.webp' },
-    { name: 'The Nakamigo Files', by: 'UplandersBrew', url: 'https://nakamigos-axn.pages.dev/', blurb: "Trace any Nakamigo, see Beeple appearances, live sales and related collections.", img: '/images/community/the-nakamigo-files.webp' },
+    { name: 'The Nakamigo Files', by: ['GoldenAgeMu', 'UplandersBrew'], url: 'https://nakamigos-axn.pages.dev/', blurb: "Trace any Nakamigo, see Beeple appearances, live sales and related collections.", img: '/images/community/the-nakamigo-files.webp' },
     { name: 'We Are All Nakamigos', by: 'hublotnft', url: 'https://weareallnakamigos.art/', blurb: "Browse the Nakamigos spotted in Beeple's Everydays.", img: '/images/community/we-are-all-nakamigos.webp' },
     { name: 'Migosvibe', by: 'YuniorZheng', url: 'https://migosvibe.github.io', blurb: "Customize your Nakamigo or Fukuhedron with playful effects and posters.", img: '/images/community/migosvibe.webp' },
     { name: 'Ask Deeple', by: 'DeepleAgent', url: 'https://darkmatters.io/ask.html', blurb: "Ask Dark Agent #2985 about Nakamigos, Dark Agents and their lore.", img: '/images/community/ask-deeple.webp' },

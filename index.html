@@ -1516,8 +1516,11 @@
     function credit(item) {
       if (item.by) {
         var wrap = el('span', { 'class': 'naka-cgame-by' }, 'by ');
-        var a = el('a', ext('https://x.com/' + encodeURIComponent(item.by)), '@' + item.by);
-        wrap.appendChild(a);
+        var handles = Array.isArray(item.by) ? item.by : [item.by];
+        handles.forEach(function (h, i) {
+          if (i > 0) wrap.appendChild(document.createTextNode(i === handles.length - 1 ? ' & ' : ', '));
+          wrap.appendChild(el('a', ext('https://x.com/' + encodeURIComponent(h)), '@' + h));
+        });
         return wrap;
       }
       return el('span', { 'class': 'naka-cgame-by' }, item.byName ? 'by ' + item.byName : 'Community project');
