@@ -965,14 +965,29 @@
       font-family: 'VT323', monospace; font-size: 1.15rem; color: #5c608e; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 4px;
     }
     .naka-community-sub { font-size: 0.85rem; color: #9498c4; font-weight: 600; margin: 16px 0 10px; }
-    .naka-community-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+    .naka-community-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr)); gap: 18px; }
     .naka-community-item {
-      display: flex; flex-direction: column; gap: 2px; padding: 12px 14px; border-radius: 10px; text-decoration: none;
-      background: rgba(6, 4, 52, 0.85); border: 1px solid rgba(0, 163, 255, 0.1); transition: border-color 0.2s, background 0.2s;
+      display: flex; flex-direction: column; min-width: 0; overflow: hidden; border-radius: 14px;
+      background: rgba(6, 4, 52, 0.95); border: 1px solid rgba(0, 163, 255, 0.15);
+      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
     }
-    .naka-community-item:hover { border-color: rgba(0, 163, 255, 0.45); background: rgba(12, 8, 70, 0.95); }
-    .naka-community-item strong { color: #d0d4f0; font-weight: 600; font-size: 0.92rem; }
-    .naka-community-item span { color: #5c608e; font-family: 'VT323', monospace; font-size: 0.95rem; }
+    .naka-community-item:hover,
+    .naka-community-item:focus-within { transform: translateY(-4px); border-color: rgba(235, 0, 255, 0.55); box-shadow: 0 10px 30px rgba(235, 0, 255, 0.18); }
+    .naka-community-preview {
+      display: flex; align-items: center; justify-content: center; aspect-ratio: 16 / 10;
+      overflow: hidden; text-decoration: none; border-bottom: 1px solid rgba(0, 163, 255, 0.15);
+    }
+    .naka-community-preview img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top center; transition: transform 0.35s; }
+    .naka-community-item:hover .naka-community-preview img { transform: scale(1.04); }
+    .naka-community-body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 6px; overflow-wrap: anywhere; }
+    .naka-community-name { font-family: 'Silkscreen', cursive; color: #fff; font-size: 0.9rem; line-height: 1.35; text-decoration: none; }
+    .naka-community-name:hover { color: #00A3FF; }
+    .naka-community-desc { color: #d0d4f0; font-size: 0.88rem; line-height: 1.5; margin: 2px 0 0; }
+    @media (max-width: 560px) { .naka-community-grid { grid-template-columns: minmax(0, 1fr); gap: 14px; } }
+    @media (prefers-reduced-motion: reduce) {
+      .naka-community-item, .naka-community-preview img { transition: none; }
+      .naka-community-item:hover, .naka-community-item:focus-within, .naka-community-item:hover .naka-community-preview img { transform: none; }
+    }
     .naka-token-card { max-width: 760px; }
     @media (max-width: 960px) { .naka-spotlight { max-width: 560px; } }
     .naka-coming-grid:has(> :only-child) { grid-template-columns: minmax(0, 560px); }
@@ -1543,11 +1558,29 @@
       var box = document.getElementById(pair[0]);
       if (!box) return;
       (pair[1] || []).forEach(function(item) {
-        var a = el('a', ext(item.url));
-        a.className = 'naka-community-item';
-        a.appendChild(el('strong', null, item.name));
-        a.appendChild(el('span', null, item.by ? '@' + item.by : (item.byName || new URL(item.url).hostname.replace(/^www\./, ''))));
-        box.appendChild(a);
+        var card = el('article', { 'class': 'naka-community-item' });
+        var pic = el('a', ext(item.url));
+        pic.className = 'naka-community-preview';
+        pic.style.background = art(item.name);
+        pic.setAttribute('tabindex', '-1');
+        pic.setAttribute('aria-hidden', 'true');
+        function fallback() {
+          pic.textContent = '';
+          pic.appendChild(el('span', { 'class': 'naka-cgame-title' }, item.name));
+        }
+        if (item.img) {
+          var img = el('img', { src: item.img, alt: '', loading: 'lazy', decoding: 'async', width: '1280', height: '800' });
+          img.addEventListener('error', fallback, { once: true });
+          pic.appendChild(img);
+        } else fallback();
+        var body = el('div', { 'class': 'naka-community-body' });
+        var name = el('a', ext(item.url), item.name);
+        name.className = 'naka-community-name';
+        body.appendChild(name);
+        body.appendChild(credit(item));
+        if (item.blurb) body.appendChild(el('p', { 'class': 'naka-community-desc' }, item.blurb));
+        card.appendChild(pic); card.appendChild(body);
+        box.appendChild(card);
       });
     });
 
